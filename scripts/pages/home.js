@@ -55,7 +55,7 @@ function hero() {
     <h1 class="nfh-h nfh-h--hero">${twoLines(h.headline)}</h1>
     <div class="hero__row">
       <p class="hero__line">${esc(h.line)}</p>
-      <div class="nfh-btns">${btn("nfh-btn--light", "#hotlist", h.buttons[0], true)}${btn("nfh-btn--ghost", "#partner", h.buttons[1])}</div>
+      <div class="nfh-btns">${btn("nfh-btn--light", "#hotlist", h.buttons[0], true)}${btn("nfh-btn--ghost", "#contact", h.buttons[1])}</div>
     </div>
   </div>
 </section>`;
@@ -201,7 +201,7 @@ function programs() {
   const P = T["programs"];
   // Anchors, photos and links by position: the Doc's three parts fill these in order.
   const slots = [
-    ["yahoo", "yahoo-stage", "Yahoo x Nonfiction Hotlist screening on stage", "/yahoo/", ""],
+    ["yahoo", "yahoo-stage", "Yahoo x Nonfiction Hotlist screen listing the day of short films", "/yahoo/", ""],
     ["", "retreat-campus", "Atlantic Center for the Arts campus on an ecological preserve", "mailto:info@nonfictionhotlist.com?subject=The%20retreat", "center 60%"],
     ["", "events-crowd", "A crowded Nonfiction Hotlist event", "/news/", ""],
   ];

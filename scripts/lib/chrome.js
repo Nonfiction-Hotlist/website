@@ -49,7 +49,7 @@ function footerHTML(site, { brand = "/brand/v1", origin = PUBLIC } = {}) {
   const terms = find(/terms/i), privacy = find(/privacy/i);
   const email = site.email;
   const main = [["the hotlist", "/the-2026-hotlist/"], ["yahoo x nfh", "/yahoo/"], ["about", "/#about"], ["news", "/news/"], ["subscribe", "/#subscribe"]];
-  return `<footer class="nfh-footer nfh-dark">
+  return `<footer id="contact" class="nfh-footer nfh-dark">
   <div class="nfh-footer__in">
     <div class="nfh-footer__top">
       <a class="nfh-footer__logo" href="${esc(home)}" aria-label="nonfiction hotlist. home"><img src="${brand}/logos/wordmark-white.svg" alt="nonfiction hotlist." width="264" height="26"></a>

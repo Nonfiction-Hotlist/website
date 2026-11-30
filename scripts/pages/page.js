@@ -347,7 +347,7 @@ function shell(site, meta, main, cfg, { noindex = false } = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(meta.description || meta.excerpt || "")}">
-${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${esc(site.origin + meta.path)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(site.origin + meta.path)}">`}
 <link rel="preload" href="/brand/v1/fonts/LeagueSpartan-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/brand/v1/fonts/RobotoSerif-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/brand/v1/nfh.css">
@@ -380,7 +380,7 @@ function articlePage(site, n) {
 function notFoundPage(site) {
   return shell(site, { title: "Page not found", path: "/404" }, photoBanner("banner-404", `<h1 class="nfh-h pg-hero__h">this page isn't here.</h1>
   <div class="pg-hero__intro"><p>It may have moved when the site was rebuilt.</p></div>
-  <div class="nfh-btns"><a class="nfh-btn nfh-btn--white" href="/">go to the home page${ARROW}</a></div>`), {});
+  <div class="nfh-btns"><a class="nfh-btn nfh-btn--white" href="/">go to the home page${ARROW}</a></div>`), {}, { noindex: true });
 }
 
 module.exports = { designedPage, articlePage, notFoundPage, PAGES };
