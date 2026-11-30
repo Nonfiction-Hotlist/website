@@ -18,6 +18,8 @@ source: "https://nonfictionhotlist.com/contributors"
 
 [Andrew Jacobs](http://www.highfivecontent.com)
 
+[Matthew Smaglik](https://smaglik.com)
+
 [Aron Phillips](https://www.linkedin.com/in/aronphillips/)
 
 [Anna Rau](http://www.fromtherange.com)
@@ -45,8 +47,6 @@ source: "https://nonfictionhotlist.com/contributors"
 [Sara McCrea](https://saramccrea.com)
 
 [Rachel Holbrook](https://www.linkedin.com/in/rachel-holbrook-6798726/)
-
-[Matthew Smaglik](https://smaglik.com)
 
 [Esther Dere](http://www.estherdere.com)
 
