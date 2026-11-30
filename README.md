@@ -4,7 +4,7 @@ The Nonfiction Hotlist's main website, being rebuilt from the Squarespace site a
 
 The yearly lists live in a separate repo, [Nonfiction-Hotlist/list](https://github.com/Nonfiction-Hotlist/list) (list.nonfictionhotlist.com).
 
-The rebuilt site is previewed at https://new.nonfictionhotlist.com (search engines are told to skip it). nonfictionhotlist.com itself is still Squarespace until the switch-over.
+The website is live at https://nonfictionhotlist.com.
 
 How everything runs (both sites, the timers, keys that expire, what to do when an email arrives, and the switch from Squarespace): [OPERATIONS.md in the list repo](https://github.com/Nonfiction-Hotlist/list/blob/main/OPERATIONS.md).
 
@@ -86,7 +86,7 @@ The menu bar is built once, here, by `scripts/lib/header.js` from the Site sheet
 
 ## Team dashboard
 
-https://new.nonfictionhotlist.com/dashboard/ (unlisted, search engines told to skip it): a card for every page and news post with a preview (a screenshot taken at publish time by `scripts/build-previews.js`) and a one-click link to its Google Doc, the Site sheet's tabs and the kit's folders, when each page last changed, edits the sync skipped, and recent changes. Built by `scripts/build-dashboard.js` on every publish; the links come from `content/drive.json`, which the sync keeps up to date.
+https://nonfictionhotlist.com/dashboard/ (unlisted, search engines told to skip it): a card for every page and news post with a preview (a screenshot taken at publish time by `scripts/build-previews.js`) and a one-click link to its Google Doc, the Site sheet's tabs and the kit's folders, when each page last changed, edits the sync skipped, and recent changes. Built by `scripts/build-dashboard.js` on every publish; the links come from `content/drive.json`, which the sync keeps up to date.
 
 ## Video
 

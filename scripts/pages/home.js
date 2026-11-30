@@ -273,7 +273,7 @@ function subscribe() {
 </section>`;
 }
 
-function homePage(site, { noindex = true, canonical, studio = false } = {}) {
+function homePage(site, { noindex = false, canonical, studio = false } = {}) {
   T = words();
   const description = esc(T["hero"].line);
   return `<!doctype html>

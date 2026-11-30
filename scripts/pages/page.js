@@ -338,7 +338,7 @@ function articleBody(n) {
 </section>`;
 }
 
-function shell(site, meta, main, cfg, { noindex = true } = {}) {
+function shell(site, meta, main, cfg, { noindex = false } = {}) {
   const title = meta.path === "/" ? site.name : `${meta.title} · ${site.name}`;
   return `<!doctype html>
 <html lang="en">

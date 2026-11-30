@@ -166,4 +166,5 @@ fs.writeFileSync(path.join(OUT, "shared", "header.html"), HEADER);
 fs.writeFileSync(path.join(OUT, "404.html"), notFoundPage(site));
 const urls = [...pages, ...news].map(p => p.meta.path);
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${site.origin}${encodeURI(u)}</loc></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nDisallow: /dashboard/\nSitemap: ${site.origin}/sitemap.xml\n`);
 console.log(`site built: ${pages.length} pages, ${news.length} news posts, ${Object.keys(redirects).length} redirects`);
