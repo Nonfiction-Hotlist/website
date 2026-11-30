@@ -26,16 +26,17 @@ const btn = (cls, href, label, arrow = false) => `<a class="nfh-btn ${cls}" href
 // A headline's last word goes on its own line ("nonfiction<br>hotlist.").
 const twoLines = s => { const k = s.lastIndexOf(" "); return k < 0 ? esc(s) : `${esc(s.slice(0, k))}<br>${esc(s.slice(k + 1))}`; };
 
-function badge([ring, center]) {
+function badge([ring, center], { href = "#hotlist", id = "ringpath", fill = "#fcb100", ink = "#1a2821", cls = "", spin = 28, label, reps = 3, ringPx = 15.5 } = {}) {
   const words = center.split(/\s+/);
   const lines = words.length > 1 ? [words[0], words.slice(1).join(" ")] : words;
   const ys = lines.length > 1 ? [97, 128] : [112];
-  const style = "font: 700 32px 'League Spartan', sans-serif; letter-spacing: -0.5px; fill: #1a2821; text-anchor: middle;";
-  return `<a href="#hotlist" class="nfh-badge" aria-label="${esc(`${ring}, ${center}`)}">
+  const style = `font: 700 32px 'League Spartan', sans-serif; letter-spacing: -0.5px; fill: ${ink}; text-anchor: middle;`;
+  const out = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
+  return `<a href="${esc(href)}"${out} class="nfh-badge${cls ? " " + cls : ""}" data-spin="${spin}" aria-label="${esc(label || `${ring}, ${center}`)}">
       <svg class="nfh-badge__disc" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><path id="ringpath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
-        <circle cx="100" cy="100" r="100" fill="#fcb100"/>
-        <g class="ring"><text style="font: 700 15.5px 'League Spartan', sans-serif; letter-spacing: 1.2px; fill: #1a2821;"><textPath href="#ringpath" textLength="472" lengthAdjust="spacing">${esc(Array(3).fill(ring + " •").join(" "))}</textPath></text></g>
+        <defs><path id="${id}" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+        <circle cx="100" cy="100" r="100" fill="${fill}"/>
+        <g class="ring"><text style="font: 700 ${ringPx}px 'League Spartan', sans-serif; letter-spacing: 1.2px; fill: ${ink};"><textPath href="#${id}" textLength="472" lengthAdjust="spacing">${esc(Array(reps).fill(ring + " •").join(" "))}</textPath></text></g>
       </svg>
       <svg class="nfh-badge__words" viewBox="0 0 200 200" aria-hidden="true">
         ${lines.map((l, k) => `<text x="100" y="${ys[k]}" style="${style}">${esc(l)}</text>`).join("\n        ")}
@@ -43,7 +44,20 @@ function badge([ring, center]) {
     </a>`;
 }
 
-function hero() {
+// A small round Instagram button beside the badges. It tilts like them but doesn't spin.
+function instaBadge(href) {
+  return `<a href="${esc(href)}" target="_blank" rel="noopener" class="nfh-badge nfh-badge--insta" aria-label="Nonfiction Hotlist on Instagram">
+      <svg class="nfh-badge__disc" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="100" fill="#ffffff"/>
+        <g fill="none" stroke="#1a2821" stroke-width="11"><rect x="58" y="58" width="84" height="84" rx="24"/><circle cx="100" cy="100" r="20"/></g>
+        <circle cx="123.5" cy="76.5" r="6.5" fill="#1a2821"/>
+      </svg>
+    </a>`;
+}
+
+function hero(site) {
+  // The Instagram link from the Site sheet's footer links.
+  const insta = ((site.footer && site.footer.columns) || []).flatMap(c => c.links || []).find(l => /instagram/i.test(l.label + l.href));
   const h = T["hero"];
   return `<section id="top" class="hero nfh-ground-photo nfh-dark" aria-label="Introduction">
   <video class="nfh-ground-photo__media" data-nfh-bg autoplay muted loop playsinline preload="metadata" poster="/img/hero-still-1512.jpg" aria-hidden="true">
@@ -52,6 +66,8 @@ function hero() {
   </video>
   <div class="hero__frame">
     ${badge(h["rotating badge"])}
+    ${badge(["the 2025 hotlist", "read the list"], { href: "https://list.nonfictionhotlist.com/2025/", id: "ringpath-2025", fill: "#ffffff", cls: "nfh-badge--2025", spin: 90, reps: 2, ringPx: 21 })}
+    ${insta ? instaBadge(insta.href.replace(/\?.*$/, "")) : ""}
     <h1 class="nfh-h nfh-h--hero">${twoLines(h.headline)}</h1>
     <div class="hero__row">
       <p class="hero__line">${esc(h.line)}</p>
@@ -301,7 +317,7 @@ ${analyticsHTML}
 <a class="nfh-skip" href="#main">Skip to content</a>
 ${barHTML(site, { origin: "" })}
 <main id="main">
-${[hero(), momentum(), hotlist2026(), about(), whatWeDo(), values(), storytellers(), programs(), list2025(), subscribe()].join("\n\n")}
+${[hero(site), momentum(), hotlist2026(), about(), whatWeDo(), values(), storytellers(), programs(), list2025(), subscribe()].join("\n\n")}
 </main>
 ${footerHTML(site, { origin: "" })}
 </body>
