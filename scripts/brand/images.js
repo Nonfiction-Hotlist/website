@@ -32,7 +32,7 @@ const IMAGES = {
   "banner-privacy": { src: `${MEDIA}/Tribeca Selects/IMG_6609.jpeg`, widths: [1000, 1800] },
   "banner-agreement": { src: `${MEDIA}/Tribeca Selects/IMG_6623.jpeg`, widths: [1000, 1800] },
   "banner-404": { src: `${MEDIA}/Tribeca Selects/IMG_6634.jpeg`, widths: [1000, 1800] },
-  "yahoo-stage": { src: `${MEDIA}/Yahoo Selects/wall.jpg`, crop: "3584:2688:0:864", widths: [600, 1000, 1400] },
+  "yahoo-stage": { src: `${MEDIA}/Yahoo Selects/yahoo-nfh-hero.jpg`, crop: "1600:1200:400:0", widths: [600, 1000, 1400] },
   "retreat-campus": { src: `${CANVAS}/232aea101705a4d53c71489dcfe13774.jpg`, widths: [600, 1000, 1200] },
   "events-crowd": { src: `${MEDIA}/Tribeca Selects/IMG_6568.jpeg`, widths: [600, 1000, 1400] },
   "yahoo-wall": { src: `${MEDIA}/Yahoo Selects/wall3.jpg`, widths: [1000, 1600, 2400] },
