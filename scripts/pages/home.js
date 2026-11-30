@@ -44,13 +44,26 @@ function badge([ring, center], { href = "#hotlist", id = "ringpath", fill = "#fc
     </a>`;
 }
 
-// A small round Instagram button beside the badges. It tilts like them but doesn't spin.
+// A small round Instagram button beside the badges: a slowly turning Instagram gradient with a soft
+// sheen, a thin inner ring and the logo lifted off it. It tilts like the badges but doesn't spin.
 function instaBadge(href) {
   return `<a href="${esc(href)}" target="_blank" rel="noopener" class="nfh-badge nfh-badge--insta" aria-label="Nonfiction Hotlist on Instagram">
       <svg class="nfh-badge__disc" viewBox="0 0 200 200" aria-hidden="true">
-        <circle cx="100" cy="100" r="100" fill="#ffffff"/>
-        <g fill="none" stroke="#1a2821" stroke-width="11"><rect x="58" y="58" width="84" height="84" rx="24"/><circle cx="100" cy="100" r="20"/></g>
-        <circle cx="123.5" cy="76.5" r="6.5" fill="#1a2821"/>
+        <defs>
+          <linearGradient id="insta-grad" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#fdc468"/><stop offset=".5" stop-color="#e04f8c"/><stop offset="1" stop-color="#8f55d6"/>
+            <animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="14s" repeatCount="indefinite"/>
+          </linearGradient>
+          <radialGradient id="insta-sheen" cx=".32" cy=".24" r=".62"><stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+          <filter id="insta-lift" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#3a0d3a" flood-opacity=".35"/></filter>
+        </defs>
+        <circle cx="100" cy="100" r="100" fill="url(#insta-grad)"/>
+        <circle cx="100" cy="100" r="100" fill="url(#insta-sheen)"/>
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2.5"/>
+        <g filter="url(#insta-lift)">
+          <g fill="none" stroke="#ffffff" stroke-width="11"><rect x="58" y="58" width="84" height="84" rx="24"/><circle cx="100" cy="100" r="20"/></g>
+          <circle cx="123.5" cy="76.5" r="6.5" fill="#ffffff"/>
+        </g>
       </svg>
     </a>`;
 }
