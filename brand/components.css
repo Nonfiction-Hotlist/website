@@ -138,6 +138,8 @@
 @keyframes nfh-spin { to { transform: rotate(360deg); } }
 @media (max-width: 760px) { .nfh-badge { width: 120px; height: 120px; top: 20px; right: 20px; } }
 /* Two smaller buttons tucked under the main badge, offset: the 2025 Hotlist (white, slow) below and to the left, Instagram (still) beside it. */
+/* Above the headline's text box, which reaches up under them, so clicks land on the buttons. */
+.nfh-badge--2025, .nfh-badge--insta { z-index: 3; }
 .nfh-badge--2025 { width: 104px; height: 104px; top: 160px; right: 156px; }
 .nfh-badge--2025 .ring { animation-duration: 90s; }
 .nfh-badge--2025:hover .ring, .nfh-badge--2025:focus-visible .ring { animation-duration: 30s; }

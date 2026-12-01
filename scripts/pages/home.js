@@ -79,7 +79,7 @@ function hero(site) {
   </video>
   <div class="hero__frame">
     ${badge(h["rotating badge"])}
-    ${badge(["the 2025 hotlist", "read the list"], { href: "https://list.nonfictionhotlist.com/2025/", id: "ringpath-2025", fill: "#ffffff", cls: "nfh-badge--2025", spin: 90, reps: 2, ringPx: 21 })}
+    ${badge(["the 2025 hotlist", "2025 List"], { href: "https://list.nonfictionhotlist.com/2025/", id: "ringpath-2025", fill: "#ffffff", cls: "nfh-badge--2025", spin: 90, reps: 2, ringPx: 21 })}
     ${insta ? instaBadge(insta.href.replace(/\?.*$/, "")) : ""}
     <h1 class="nfh-h nfh-h--hero">${twoLines(h.headline)}</h1>
     <div class="hero__row">
