@@ -30,7 +30,7 @@ Headlines on the site are shown in lowercase. The menu and footer are shared wit
 
 # The 2026 Hotlist
 
-**Headline:** the 2026 hotlist is almost here.
+**Headline:** the 2026 hotlist is here.
 
 **First line:** Our second list of works in progress, chosen from this year's open call.
 
@@ -44,7 +44,7 @@ Headlines on the site are shown in lowercase. The menu and footer are shared wit
 
 **First paragraph:** The Hotlist is run by people who make nonfiction: producers, directors and programmers whose work has run on Netflix, PBS, Hulu and ESPN Films.
 
-**Second paragraph:** We back makers at every career stage, and we work alongside longstanding industry organizations pushing for change.
+**Second paragraph:** We back storytellers at every career stage, and we work alongside longstanding industry organizations pushing for change.
 
 **Link:** meet our contributors
 
@@ -110,7 +110,7 @@ The storyteller quotes aren't edited in this Doc. To change one, ask Matthew, an
 
 **Tag:** 2026 partnership
 
-**Text:** Yahoo Media Group asked us to find documentary shorts for global distribution. We ran an international call, read nearly 1,000 films and picked 20.
+**Text:** Yahoo Media Group asked us to find documentary shorts for global distribution. We ran an international call, watched nearly 1,000 films and picked 20.
 
 **Link:** watch the films
 
