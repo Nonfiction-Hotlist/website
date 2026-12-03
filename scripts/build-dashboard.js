@@ -185,7 +185,7 @@ const html = `<!doctype html>
   .vfoot { color: var(--muted-on-black); font-size: 12px; margin: 22px 0 0; }
   #visitors .none { color: var(--muted-on-black); }
 
-  /* pages and news */
+  /* pages */
   .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
   .card { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; padding: 8px; background: var(--white); }
   .card.warn { border: 2px solid var(--spark); }
@@ -227,7 +227,7 @@ const html = `<!doctype html>
 </div></header>
 <main class="wrap">
   <section class="status" aria-label="At a glance">
-    <div><div class="k">Pages</div><div class="v">${pages.length}</div><div class="s">plus ${news.length} news posts</div></div>
+    <div><div class="k">Pages</div><div class="v">${pages.length}</div><div class="s">on the website</div></div>
     <div><div class="k">Sync</div><div class="v"><span class="dot${problems.length ? " warn" : ""}"></span>${problems.length ? `${problems.length} skipped` : "All live"}</div><div class="s">${problems.length ? "see Edits skipped below" : "every Drive edit is on the site"}</div></div>
     <div><div class="k">Last change from Drive</div><div class="v">${ago(lastDrive)}</div><div class="s">checked every 15 minutes</div></div>
     <div><div class="k">Media</div><div class="v">${fs.readdirSync(path.join(C, "media")).length}</div><div class="s">images${videos ? `, plus ${videos} video${videos > 1 ? "s" : ""}` : ""}</div></div>
@@ -239,9 +239,6 @@ const html = `<!doctype html>
   ${visitors}
 
   ${fold("pages", "Pages", `${pages.length} pages · add one with a new row in the Pages tab`, `<ul class="cards">${pages.map(p => card("pages", p, p.meta.description ? "" : '<span class="flag">No description</span>')).join("")}</ul>`)}
-
-  ${fold("news", "News", `${news.length} posts, newest first`, `<div class="bandacts">${link(sheet(drive.site && drive.site.tabs.News), "Add a post", "pill solid")}${link(folder((drive.folders || {}).news), "News folder", "pill")}</div>
-    <ul class="cards">${news.map(nw => card("news", nw, `<span>${esc(nw.meta.date)}</span>`)).join("")}</ul>`, false)}
 
   ${fold("changes", "Recent changes", `last ${log.length}`, `<ul class="changes">${log.map(l => `<li><time>${ago(l.d)}</time><span>${esc(l.s)}</span></li>`).join("") || "<li>None yet.</li>"}</ul>`, false)}
 

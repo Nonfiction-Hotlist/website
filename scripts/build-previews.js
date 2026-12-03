@@ -1,5 +1,5 @@
-// Takes a small screenshot of the top of every page and news post, for the team dashboard's cards:
-// site/dashboard/previews/<pages|news>-<file>.jpg. Run after scripts/build.js (npm run build does).
+// Takes a small screenshot of the top of every page, for the team dashboard's cards:
+// site/dashboard/previews/pages-<file>.jpg. Run after scripts/build.js (npm run build does).
 // Without a browser (no Playwright Chromium and no CHROMIUM_PATH) it says so and the dashboard shows
 // cards without pictures.
 const fs = require("fs");
@@ -41,7 +41,7 @@ function serve() {
   // Outside sites embedded in a page (submission apps, video) aren't needed for a preview.
   await page.route(/^https?:\/\/(?!localhost|fonts\.(googleapis|gstatic)\.com)/, r => r.abort());
   let n = 0;
-  for (const [dir, items] of [["pages", read("pages")], ["news", read("news")]]) {
+  for (const [dir, items] of [["pages", read("pages")]]) {
     for (const p of items) {
       await page.goto(base + encodeURI(p.meta.path), { waitUntil: "load" }).catch(() => {});
       await page.evaluate(() => document.fonts.ready).catch(() => {});
