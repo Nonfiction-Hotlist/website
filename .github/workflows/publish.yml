@@ -91,6 +91,11 @@ jobs:
 
       - if: steps.decide.outputs.publish == 'true'
         run: npx playwright install --with-deps chromium
+      # A thumbnail for each new row in the Press tab (content/press-img/); one that can't be fetched is skipped.
+      - name: Press thumbnails
+        if: steps.decide.outputs.publish == 'true'
+        continue-on-error: true
+        run: node scripts/press-images.js
       - name: Build and check
         if: steps.decide.outputs.publish == 'true'
         env:

@@ -6,7 +6,7 @@
  *   01 Pages/                    one Google Doc per page
  *   02 News/                     one Google Doc per news post
  *   Media/                       images the pages use
- *   Site                         Google Sheet: Pages, News, Menu, Footer, Settings
+ *   Site                         Google Sheet: Pages, News, Press, Menu, Footer, Settings
  *   Site manifest (do not edit)  the map the website reads
  *
  * How to run: script.google.com > New project > paste this file > select buildKit > Run.
@@ -124,6 +124,298 @@ const KIT = {
    ]
   ]
  },
+ "press": [
+  [
+   "2026-04-22",
+   "IndieWire",
+   "Your Documentary Is Not Enough. The Nonfiction Hot List Has a Plan.",
+   "/news/indiewire/",
+   "Adam Neuhaus on building an audience and a business long before a premiere. By Dana Harris-Bridson.",
+   "About the Hotlist",
+   "",
+   ""
+  ],
+  [
+   "2025-03-11",
+   "Realscreen",
+   "Adam Neuhaus on how the Nonfiction Hotlist might \"reverse power dynamics for creators\"",
+   "https://realscreen.com/2025/03/11/adam-neuhaus-on-how-the-nonfiction-hotlist-might-reverse-power-dynamics-for-creators/",
+   "Adam Neuhaus on why he started the Hotlist and what it could change for creators. Interview by Barry Walsh.",
+   "About the Hotlist",
+   "",
+   ""
+  ],
+  [
+   "2025-03-10",
+   "Realscreen",
+   "Team behind inaugural Nonfiction Hotlist unveils projects",
+   "/news/realscreen/",
+   "The announcement of the first Hotlist and its projects.",
+   "About the Hotlist",
+   "",
+   ""
+  ],
+  [
+   "2025-04-01",
+   "Pure Nonfiction",
+   "What's Behind The Nonfiction Hotlist?",
+   "/news/pure-nonfiction/",
+   "Adam Neuhaus, Isis Masoud and Carol Paik on how the first list came together, with the full 2025 list.",
+   "About the Hotlist",
+   "",
+   "yes"
+  ],
+  [
+   "2025-01-09",
+   "Lingo on Docs",
+   "Looks Good: A Q&A With The Nonfiction Hotlist",
+   "https://kathleenlingo.substack.com/p/looks-good-a-q-and-a-with-the-nonfiction",
+   "A Q&A with the team before the first list came out.",
+   "About the Hotlist",
+   "",
+   "yes"
+  ],
+  [
+   "2026-08-13",
+   "Yahoo Inc",
+   "Yahoo and The Nonfiction Hotlist Reveal Documentary Short Film Selections",
+   "https://www.yahooinc.com/press/yahoo-and-the-nonfiction-hotlist-reveal-documentary-short-film-selections",
+   "Yahoo's release naming the 20 selected films and the free festival at American Dream.",
+   "Yahoo x NFH",
+   "",
+   ""
+  ],
+  [
+   "2026-08-19",
+   "Secret NYC",
+   "Less than 1 hour from NYC: The second-largest mall in the U.S. is hosting a completely free two-day film festival featuring 20 global documentaries and live music",
+   "https://secretnyc.co/free-documentary-film-festival-american-dream/",
+   "A preview of the free Yahoo x Nonfiction Hotlist festival at American Dream, August 22 and 23.",
+   "Yahoo x NFH",
+   "",
+   ""
+  ],
+  [
+   "2026-02-27",
+   "C21Media",
+   "Yahoo, Nonfiction Hotlist pair for shortform doc initiative",
+   "https://www.c21media.net/department/fundamentals/yahoo-nonfiction-hotlist-pair-for-shortform-doc-initiative/",
+   "Adam Neuhaus on the partnership with Yahoo.",
+   "Yahoo x NFH",
+   "",
+   ""
+  ],
+  [
+   "2026-02-19",
+   "No Film School",
+   "Yahoo and The Nonfiction Hotlist Join Forces to Spotlight Documentary Talent",
+   "https://nofilmschool.com/yahoo-and-nonfiction-hotlist-join",
+   "What filmmakers needed to know about the open call.",
+   "Yahoo x NFH",
+   "",
+   ""
+  ],
+  [
+   "2026-01-13",
+   "Deadline",
+   "Yahoo And The Nonfiction Hotlist Team Up For Distribution Of Documentary Shorts: Filmmakers To Receive Compensation, Worldwide Exposure",
+   "/news/deadline/",
+   "The partnership announced: 20 short docs, paid for and distributed by Yahoo.",
+   "Yahoo x NFH",
+   "",
+   ""
+  ],
+  [
+   "2026-01-13",
+   "Yahoo Inc",
+   "Yahoo Media Group and The Nonfiction Hotlist Partner to Expand Reach and Recognition for Documentary Short Films",
+   "/news/yahoo-inc/",
+   "Yahoo's announcement of the partnership and the open call.",
+   "Yahoo x NFH",
+   "",
+   ""
+  ],
+  [
+   "2026-04",
+   "Peabody Awards",
+   "When We All Get to Heaven",
+   "https://peabodyawards.com/award-profile/when-we-all-get-to-heaven/",
+   "The podcast's Peabody Award winner page.",
+   "2025 list projects",
+   "When We All Get to Heaven",
+   ""
+  ],
+  [
+   "2026-05-07",
+   "California Humanities",
+   "When We All Get to Heaven Receives 2026 Peabody Awards Recognition",
+   "https://calhum.org/when-we-all-get-to-heaven-receives-2026-peabody-awards-recognition/",
+   "One of the podcast's funders on its Peabody win.",
+   "2025 list projects",
+   "When We All Get to Heaven",
+   ""
+  ],
+  [
+   "2026-03-14",
+   "Variety",
+   "‘Manhood’ Review: Daniel Lombroso Sensitively Navigates Insecurities of American Masculinity While Breaking Its Taboos",
+   "https://variety.com/2026/film/reviews/manhood-review-documentary-penile-enhancement-1236685119/",
+   "Tomris Laffly reviews the film at SXSW. It was on the 2025 list as You'll Be Happier.",
+   "2025 list projects",
+   "Manhood",
+   ""
+  ],
+  [
+   "2026-03-14",
+   "The Hollywood Reporter",
+   "‘Manhood’ Review: Documentary Takes a Graphic, Compassionate Look at the Wild World of Penile Enhancement",
+   "https://www.hollywoodreporter.com/movies/movie-reviews/manhood-review-documentary-penile-enhancement-1236531017/",
+   "Daniel Fienberg reviews the film at SXSW.",
+   "2025 list projects",
+   "Manhood",
+   ""
+  ],
+  [
+   "2026-03-14",
+   "The Playlist",
+   "‘Manhood’ Review: A Sensitive Look At The Nuances Of Male Enhancement [SXSW]",
+   "https://theplaylist.net/manhood-review-a-sensitive-look-at-the-nuances-of-male-enhancement-sxsw-20260314/",
+   "A review from SXSW.",
+   "2025 list projects",
+   "Manhood",
+   ""
+  ],
+  [
+   "2026-03-17",
+   "MovieMaker",
+   "Manhood Documentary Looks at the Rise of the Penis Enlargement Industry",
+   "https://www.moviemaker.com/manhood-documentary/",
+   "Daniel Lombroso on getting men to talk on camera.",
+   "2025 list projects",
+   "Manhood",
+   ""
+  ],
+  [
+   "2026-03-12",
+   "Filmmaker Magazine",
+   "A Guide to SXSW 2026, From Penis Enlargements to Pagan Mall Employees",
+   "https://filmmakermagazine.com/133394-curtain-raiser-sxsw-2026/",
+   "A SXSW preview that opens with the film.",
+   "2025 list projects",
+   "Manhood",
+   ""
+  ],
+  [
+   "2026-10-28",
+   "RogerEbert.com",
+   "Manhood review: Penis-enlargement doc shows (and grows) our understanding of male insecurity",
+   "https://www.rogerebert.com/reviews/manhood-penis-enlargement-documentary-film-review-2026",
+   "A review on the film's release.",
+   "2025 list projects",
+   "Manhood",
+   ""
+  ],
+  [
+   "2026-09-21",
+   "WABE",
+   "‘A City in the Forest’ documentary reveals joy, risks during ‘Stop Cop City’ movement",
+   "https://www.wabe.org/a-city-in-the-forest-documentary-reveals-joy-risks-during-stop-cop-city-movement/",
+   "Atlanta's NPR station talks with the directors before the hometown premiere at the Plaza Theatre.",
+   "2025 list projects",
+   "A City in the Forest",
+   ""
+  ],
+  [
+   "2026-08-19",
+   "Texas Monthly",
+   "The Joshua Ray Walker Documentary 'Thank You for Listening' Is Now Streaming on Yahoo",
+   "https://www.texasmonthly.com/press-room/joshua-ray-walker-documentary-streaming-on-yahoo/",
+   "The film arrives on Yahoo.",
+   "2025 list projects, Yahoo selections",
+   "Thank You for Listening",
+   ""
+  ],
+  [
+   "2026-06-29",
+   "Dallas Observer",
+   "Joshua Ray Walker refuses to be counted out, and 'Ain't Dead Yet' proves it",
+   "https://www.dallasobserver.com/music/joshua-ray-walker-refuses-to-be-counted-out-and-aint-dead-yet-proves-it-40691673/",
+   "A feature on Joshua Ray Walker's new album that also discusses the film.",
+   "2025 list projects",
+   "Thank You for Listening",
+   ""
+  ],
+  [
+   "2026-11-04",
+   "Good News Network",
+   "The Grandfather Puzzle Pieces Together a Family History One Man Wouldn't Talk About",
+   "https://www.goodnewsnetwork.org/the-grandfather-puzzle-pieces-together-a-family-history-one-man-wouldnt-talk-about/",
+   "The film and a conversation with director Ora DeKornfeld.",
+   "Yahoo selections",
+   "The Grandfather Puzzle",
+   ""
+  ],
+  [
+   "2026-11-02",
+   "Pure Nonfiction",
+   "Monday Motivation: Celebrating Short Docs",
+   "https://purenonfiction.substack.com/p/monday-motivation-celebrating-short",
+   "Switchboard's short docs for this awards season, including The Grandfather Puzzle and Panther Pat.",
+   "Yahoo selections",
+   "The Grandfather Puzzle, Panther Pat",
+   "yes"
+  ],
+  [
+   "2026-10-14",
+   "Deadline",
+   "‘American Doctor,’ ‘NAZA,’ ‘Musk,’ Elizabeth Holmes Doc And More Make DOC NYC’s Prestigious Short List",
+   "https://deadline.com/2026/10/doc-nyc-2026-short-lists-announcement-1237156501/",
+   "The Grandfather Puzzle is on DOC NYC's Short List: Shorts.",
+   "Yahoo selections",
+   "The Grandfather Puzzle",
+   ""
+  ],
+  [
+   "2026-10-14",
+   "DOC NYC",
+   "2026 Short Lists, Winner's Circle & Selects Encore",
+   "https://www.docnyc.net/news/2026-short-lists-winners-circle-selects-encore/",
+   "DOC NYC's own announcement of its Short Lists.",
+   "Yahoo selections",
+   "The Grandfather Puzzle",
+   ""
+  ],
+  [
+   "2026-10-14",
+   "Gold Derby",
+   "Doc NYC unveils final 2026 lineup: 'Musk,' 'You Can See Everything' among top Oscar hopefuls",
+   "https://www.goldderby.com/film/2026/doc-nyc-2026-lineup-oscar-documentary-contenders/",
+   "The DOC NYC lineup read as an Oscar guide.",
+   "Yahoo selections",
+   "The Grandfather Puzzle",
+   ""
+  ],
+  [
+   "2026-06",
+   "Telluride Inside",
+   "Mountainfilm 2026, #48: A Triumph & Awards",
+   "https://tellurideinside.com/2026/06/mountainfilm-2026-48-a-triumph-awards.html",
+   "Mountainfilm's awards: Best Documentary Short for The Grandfather Puzzle and a special jury mention for Panther Pat.",
+   "Yahoo selections",
+   "The Grandfather Puzzle, Panther Pat",
+   ""
+  ],
+  [
+   "2025-06-02",
+   "Short of the Week",
+   "Confessions of a Jumbotron Addict",
+   "https://www.shortoftheweek.com/2025/06/02/confessions-of-a-jumbotron-addict/",
+   "The film featured on Short of the Week.",
+   "Yahoo selections",
+   "Confessions of a Jumbotron Addict",
+   ""
+  ]
+ ],
  "pages": [
   {
    "file": "contributors",
@@ -196,6 +488,15 @@ const KIT = {
       {
        "t": "Andrew Jacobs",
        "href": "http://www.highfivecontent.com"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Matthew Smaglik",
+       "href": "https://smaglik.com"
       }
      ]
     },
@@ -322,15 +623,6 @@ const KIT = {
       {
        "t": "Rachel Holbrook",
        "href": "https://www.linkedin.com/in/rachel-holbrook-6798726/"
-      }
-     ]
-    },
-    {
-     "style": "P",
-     "runs": [
-      {
-       "t": "Matthew Smaglik",
-       "href": "https://smaglik.com"
       }
      ]
     },
@@ -658,34 +950,10 @@ const KIT = {
    "description": "",
    "doc": [
     {
-     "style": "MARKER",
+     "style": "H1",
      "runs": [
       {
-       "t": "[section]"
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[background video: nonfiction-hotlist.mp4]"
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[image: website-logo-2-x-1-in-.png]"
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[section about]"
+       "t": "Homepage text"
       }
      ]
     },
@@ -693,7 +961,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "The Nonfiction Hotlist curates and champions exceptional nonfiction storytelling, connecting creators with audiences, industry opportunities, and sustainable pathways forward."
+       "t": "The words on the homepage, in page order. Edits here go live on the site within about 15 minutes. The layout, photos and links stay as they are. Keep the headings and the labels (like \"Headline:\") as they are, and separate list items with ·. Each line has a length limit so it fits the design. If an edit is too long or a label is missing, the site keeps the previous words and Matthew gets an email saying what to fix."
       }
      ]
     },
@@ -701,95 +969,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "Through thoughtful conversation, community building and curiosity we’re discovering new and unexpected ways to offer support to creators at any stage of their journey, while also joining forces with long-standing industry organizations who seek meaningful change."
-      }
-     ]
-    },
-    {
-     "style": "H2",
-     "runs": [
-      {
-       "t": "about"
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[image: nfh_events12.jpeg]"
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[section hear-from-our-storytellers]"
-      }
-     ]
-    },
-    {
-     "style": "H3",
-     "runs": [
-      {
-       "t": "Hear From Our Storytellers"
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[section values]"
-      }
-     ]
-    },
-    {
-     "style": "H2",
-     "runs": [
-      {
-       "t": "values"
-      }
-     ]
-    },
-    {
-     "style": "BULLET",
-     "runs": [
-      {
-       "t": "We lead with generosity, respect, and thoughtful relationship-building."
-      }
-     ]
-    },
-    {
-     "style": "BULLET",
-     "runs": [
-      {
-       "t": "We convene rather than gatekeep, creating spaces where storytellers, funders, and audiences engage directly with projects and each other."
-      }
-     ]
-    },
-    {
-     "style": "BULLET",
-     "runs": [
-      {
-       "t": "We believe collaboration within a community creates alchemy impossible to replicate, and building with a village leads to the best work."
-      }
-     ]
-    },
-    {
-     "style": "BULLET",
-     "runs": [
-      {
-       "t": "Everyone is invited."
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[section the-2026-hotlist-is-open]"
+       "t": "Headlines on the site are shown in lowercase. The menu and footer are shared with every page and are set in the Site sheet."
       }
      ]
     },
@@ -797,7 +977,7 @@ const KIT = {
      "style": "H1",
      "runs": [
       {
-       "t": "The 2026 Hotlist is Open!"
+       "t": "Hero"
       }
      ]
     },
@@ -805,67 +985,11 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "Submissions are open!"
-      }
-     ]
-    },
-    {
-     "style": "P",
-     "runs": [
-      {
-       "t": "The 2026 Hotlist is a curated slate of standout nonfiction works in progress, spanning documentary features, shorts, series, podcasts, and reality."
-      }
-     ]
-    },
-    {
-     "style": "P",
-     "runs": [
-      {
-       "t": "We connect creators with audiences, industry opportunities, and partners who can move a project forward."
-      }
-     ]
-    },
-    {
-     "style": "P",
-     "runs": [
-      {
-       "t": "Deadline to Submit "
+       "t": "Headline:",
+       "b": true
       },
       {
-       "t": "September 25th, 2026",
-       "b": true
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[button: Learn More and Submit | /the-2026-hotlist/]"
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[section]"
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[marquee: 2025 nonfiction hotlist]"
-      }
-     ]
-    },
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[image: screenshot-2025-12-03-at-1.23.02-pm.png]"
+       "t": " nonfiction hotlist."
       }
      ]
     },
@@ -873,27 +997,235 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "The 2025 Nonfiction Hotlist is a curation of 23 nonfiction projects. "
+       "t": "Line:",
+       "b": true
       },
       {
-       "t": "Check out the list.",
+       "t": " The Nonfiction Hotlist is a discovery platform for exceptional nonfiction storytelling."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Buttons:",
        "b": true
+      },
+      {
+       "t": " see the hotlist · partner with us"
       }
      ]
     },
     {
-     "style": "MARKER",
+     "style": "P",
      "runs": [
       {
-       "t": "[button: Read here. | https://list.nonfictionhotlist.com/2025/]"
+       "t": "Rotating badge:",
+       "b": true
+      },
+      {
+       "t": " the 2026 hotlist · check it out"
       }
      ]
     },
     {
-     "style": "MARKER",
+     "style": "H1",
      "runs": [
       {
-       "t": "[section subscribe]"
+       "t": "We make momentum"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Headline:",
+       "b": true
+      },
+      {
+       "t": " we make momentum."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "First line:",
+       "b": true
+      },
+      {
+       "t": " Over the last two years, 2,377 projects have come through our open calls."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Second line:",
+       "b": true
+      },
+      {
+       "t": " Getting selected is just the start. Then come the screenings, the press and a community that helps get a project to its next stage."
+      }
+     ]
+    },
+    {
+     "style": "H1",
+     "runs": [
+      {
+       "t": "The 2026 Hotlist"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Headline:",
+       "b": true
+      },
+      {
+       "t": " the 2026 hotlist is here."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "First line:",
+       "b": true
+      },
+      {
+       "t": " Our second list of works in progress, chosen from this year's open call."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Second line:",
+       "b": true
+      },
+      {
+       "t": " Every project on it gets a showcase page, a feature in our newsletter and introductions to the people who can help it most."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Buttons:",
+       "b": true
+      },
+      {
+       "t": " get notified · see the 2025 list"
+      }
+     ]
+    },
+    {
+     "style": "H1",
+     "runs": [
+      {
+       "t": "About"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Headline:",
+       "b": true
+      },
+      {
+       "t": " about"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "First paragraph:",
+       "b": true
+      },
+      {
+       "t": " The Hotlist is run by people who make nonfiction: producers, directors and programmers whose work has run on Netflix, PBS, Hulu and ESPN Films."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Second paragraph:",
+       "b": true
+      },
+      {
+       "t": " We back storytellers at every career stage, and we work alongside longstanding industry organizations pushing for change."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Link:",
+       "b": true
+      },
+      {
+       "t": " meet our contributors"
+      }
+     ]
+    },
+    {
+     "style": "H1",
+     "runs": [
+      {
+       "t": "What we do"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Headline:",
+       "b": true
+      },
+      {
+       "t": " what we do"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Line:",
+       "b": true
+      },
+      {
+       "t": " produced or unproduced, at any stage, in any format."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Formats:",
+       "b": true
+      },
+      {
+       "t": " features · shorts · series · podcasts · reality"
       }
      ]
     },
@@ -901,7 +1233,7 @@ const KIT = {
      "style": "H2",
      "runs": [
       {
-       "t": "subscribe"
+       "t": "01 curate projects"
       }
      ]
     },
@@ -909,15 +1241,535 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "Stay in touch with the latest initiatives from the Nonfiction Hotlist"
+       "t": "Text:",
+       "b": true
+      },
+      {
+       "t": " Working industry reviewers read every submission. More than 4,800 reviews so far."
       }
      ]
     },
     {
-     "style": "MARKER",
+     "style": "P",
      "runs": [
       {
-       "t": "[form: contact]"
+       "t": "Button:",
+       "b": true
+      },
+      {
+       "t": " how curation works"
+      }
+     ]
+    },
+    {
+     "style": "H2",
+     "runs": [
+      {
+       "t": "02 discover talent"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Text:",
+       "b": true
+      },
+      {
+       "t": " Point brands and studios to rising voices and veteran makers worth knowing."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Button:",
+       "b": true
+      },
+      {
+       "t": " meet the talent"
+      }
+     ]
+    },
+    {
+     "style": "H2",
+     "runs": [
+      {
+       "t": "03 build partnerships"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Text:",
+       "b": true
+      },
+      {
+       "t": " Bring funders, brands and industry organizations to the table for the work."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Button:",
+       "b": true
+      },
+      {
+       "t": " partner with us"
+      }
+     ]
+    },
+    {
+     "style": "H2",
+     "runs": [
+      {
+       "t": "04 connect content"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Text:",
+       "b": true
+      },
+      {
+       "t": " Match finished films with distribution, like our 20-film run with Yahoo."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Button:",
+       "b": true
+      },
+      {
+       "t": " see the yahoo films"
+      }
+     ]
+    },
+    {
+     "style": "H2",
+     "runs": [
+      {
+       "t": "05 engage communities"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Text:",
+       "b": true
+      },
+      {
+       "t": " Fill rooms and inboxes, with live events and a newsletter read by 6,000+ people."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Button:",
+       "b": true
+      },
+      {
+       "t": " upcoming events"
+      }
+     ]
+    },
+    {
+     "style": "H1",
+     "runs": [
+      {
+       "t": "Our values"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Headline:",
+       "b": true
+      },
+      {
+       "t": " everyone is invited."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "01 generosity.:",
+       "b": true
+      },
+      {
+       "t": " We lead with respect and take the time to build real relationships."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "02 convene, don't gatekeep.:",
+       "b": true
+      },
+      {
+       "t": " Makers, funders and viewers meet the work and each other directly."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "03 build with a village.:",
+       "b": true
+      },
+      {
+       "t": " The best work is made by more people than any one team."
+      }
+     ]
+    },
+    {
+     "style": "H1",
+     "runs": [
+      {
+       "t": "Hear from our storytellers"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "The storyteller quotes aren't edited in this Doc. To change one, ask Matthew, and only with the filmmaker's OK."
+      }
+     ]
+    },
+    {
+     "style": "H1",
+     "runs": [
+      {
+       "t": "Programs"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Headline:",
+       "b": true
+      },
+      {
+       "t": " here's what we're building right now."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Button:",
+       "b": true
+      },
+      {
+       "t": " we're inviting you in"
+      }
+     ]
+    },
+    {
+     "style": "H2",
+     "runs": [
+      {
+       "t": "yahoo x nonfiction hotlist"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Tag:",
+       "b": true
+      },
+      {
+       "t": " 2026 partnership"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Text:",
+       "b": true
+      },
+      {
+       "t": " Yahoo Media Group asked us to find documentary shorts for global distribution. We ran an international call, watched nearly 1,000 films and picked 20."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Link:",
+       "b": true
+      },
+      {
+       "t": " watch the films"
+      }
+     ]
+    },
+    {
+     "style": "H2",
+     "runs": [
+      {
+       "t": "the retreat"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Tag:",
+       "b": true
+      },
+      {
+       "t": " feb 7 to 27, 2027"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Text:",
+       "b": true
+      },
+      {
+       "t": " Three weeks with the Atlantic Center for the Arts on an ecological preserve in New Smyrna Beach, Florida: time, mentorship and housing, away from the noise."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Link:",
+       "b": true
+      },
+      {
+       "t": " about the retreat"
+      }
+     ]
+    },
+    {
+     "style": "H2",
+     "runs": [
+      {
+       "t": "events"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Tag:",
+       "b": true
+      },
+      {
+       "t": " docnyc, sundance, hiff"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Text:",
+       "b": true
+      },
+      {
+       "t": " DOCNYC at DCTV, Solidarity House at Sundance, and HIFF with Switchboard. Come say hello."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Link:",
+       "b": true
+      },
+      {
+       "t": " upcoming events"
+      }
+     ]
+    },
+    {
+     "style": "H1",
+     "runs": [
+      {
+       "t": "The 2025 list"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Headline:",
+       "b": true
+      },
+      {
+       "t": " the 2025 list"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Line:",
+       "b": true
+      },
+      {
+       "t": " 23 projects in our first year. See where they are now."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Button:",
+       "b": true
+      },
+      {
+       "t": " read the list"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Posters:",
+       "b": true
+      },
+      {
+       "t": " A City in the Forest · Earth to Michael · Manhood · When We All Get to Heaven"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Last tile:",
+       "b": true
+      },
+      {
+       "t": " +19 more projects · See all 23"
+      }
+     ]
+    },
+    {
+     "style": "H1",
+     "runs": [
+      {
+       "t": "Subscribe"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Headline:",
+       "b": true
+      },
+      {
+       "t": " subscribe"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Line:",
+       "b": true
+      },
+      {
+       "t": " See the list before anyone else, hear about open calls early and get on the guest list."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Form fields:",
+       "b": true
+      },
+      {
+       "t": " First name · Last name · Email · I'm a"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "I'm a choices:",
+       "b": true
+      },
+      {
+       "t": " Filmmaker or creator · Industry, buyer or programmer · Brand or funder · Fan of nonfiction"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Button:",
+       "b": true
+      },
+      {
+       "t": " sign me up"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "After signing up:",
+       "b": true
+      },
+      {
+       "t": " You're on the list. Thank you."
       }
      ]
     }
@@ -1689,6 +2541,166 @@ const KIT = {
    ]
   },
   {
+   "file": "retreat",
+   "title": "The Nonfiction Hotlist Retreat",
+   "path": "/retreat/",
+   "description": "A three-week creative retreat for nonfiction storytellers with the Atlantic Center for the Arts, February 7 to 27, 2027.",
+   "doc": [
+    {
+     "style": "MARKER",
+     "runs": [
+      {
+       "t": "[section]"
+      }
+     ]
+    },
+    {
+     "style": "MARKER",
+     "runs": [
+      {
+       "t": "[image: aca-logo.png]"
+      }
+     ]
+    },
+    {
+     "style": "H1",
+     "runs": [
+      {
+       "t": "the nonfiction hotlist retreat"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "The Nonfiction Hotlist Retreat, in partnership with the "
+      },
+      {
+       "t": "Atlantic Center for the Arts",
+       "href": "https://atlanticcenterforthearts.org/"
+      },
+      {
+       "t": ", is a three-week creative retreat taking place February 7–27, 2027."
+      }
+     ]
+    },
+    {
+     "style": "MARKER",
+     "runs": [
+      {
+       "t": "[button: apply here | https://form.jotform.com/262846094089065]"
+      }
+     ]
+    },
+    {
+     "style": "MARKER",
+     "runs": [
+      {
+       "t": "[section]"
+      }
+     ]
+    },
+    {
+     "style": "H2",
+     "runs": [
+      {
+       "t": "three weeks for your project"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Designed for nonfiction storytellers working across the full nonfiction landscape (documentary features, documentary shorts, docuseries, podcasts, and reality). The retreat welcomes both individual artists and creative teams at any stage of development. Participants will have dedicated time and space to focus on their projects, generate meaningful momentum, and connect with a cohort of fellow nonfiction creators. In addition to focused creative time, the retreat will also include workshops, classes, mentorship opportunities with distinguished artists and industry professionals, and opportunities to receive feedback and collaborate with fellow residents."
+      }
+     ]
+    },
+    {
+     "style": "MARKER",
+     "runs": [
+      {
+       "t": "[marquee: Documentary features · Documentary shorts · Docuseries · Podcasts · Reality]"
+      }
+     ]
+    },
+    {
+     "style": "MARKER",
+     "runs": [
+      {
+       "t": "[section]"
+      }
+     ]
+    },
+    {
+     "style": "H2",
+     "runs": [
+      {
+       "t": "68 acres on turnbull bay"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Located on 68 acres of ecological preserve along Florida's Turnbull Bay, the Atlantic Center for the Arts has been inspiring artists since 1977 through interdisciplinary residencies that foster creativity, collaboration, and self-discovery. Recently celebrating its 50th anniversary, ACA has hosted renowned artists and thought leaders including Edward Albee, Eric Bogosian, André 3000, David Hickey, Christine Vachon, Carl Hiaasen, and Allen Ginsberg, among many others."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Residents will have access to inspiring artist studios and creative facilities, including writing, digital media, music, performance, and visual arts spaces, as well as housing, meals, research resources, and communal gathering areas designed to encourage connection and creative exchange. ACA's unique setting offers an ideal environment to step away from daily demands, deepen your work, and engage with a vibrant community of artists from around the world."
+      }
+     ]
+    },
+    {
+     "style": "MARKER",
+     "runs": [
+      {
+       "t": "[marquee: Edward Albee · Eric Bogosian · André 3000 · David Hickey · Christine Vachon · Carl Hiaasen · Allen Ginsberg]"
+      }
+     ]
+    },
+    {
+     "style": "MARKER",
+     "runs": [
+      {
+       "t": "[section]"
+      }
+     ]
+    },
+    {
+     "style": "H2",
+     "runs": [
+      {
+       "t": "apply by december 15"
+      }
+     ]
+    },
+    {
+     "style": "MARKER",
+     "runs": [
+      {
+       "t": "[button: apply here | https://form.jotform.com/262846094089065]"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "about the atlantic center for the arts",
+       "href": "https://atlanticcenterforthearts.org/about-aca/"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "file": "submission-agreement",
    "title": "Submission Agreement",
    "path": "/submission-agreement/",
@@ -2361,7 +3373,7 @@ const KIT = {
      "style": "MARKER",
      "runs": [
       {
-       "t": "[marquee: Deadline Extended · September 25th, 2026]"
+       "t": "[marquee: Submissions Closed · List Coming Soon]"
       }
      ]
     },
@@ -2369,7 +3381,7 @@ const KIT = {
      "style": "H1",
      "runs": [
       {
-       "t": "The 2026 Hotlist is Open!"
+       "t": "The 2026 Hotlist is Almost Here."
       }
      ]
     },
@@ -2377,7 +3389,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "Submissions are open!"
+       "t": "Submissions are closed. Thank you to everyone who sent us a project."
       }
      ]
     },
@@ -2401,7 +3413,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "Deadline to Submit September 25th, 2026"
+       "t": "The list goes to our newsletter first. Sign up to see it the day it's released."
       }
      ]
     },
@@ -2409,7 +3421,7 @@ const KIT = {
      "style": "MARKER",
      "runs": [
       {
-       "t": "[button: Submit Here | /submit2026/]"
+       "t": "[button: Get Notified | /#subscribe]"
       }
      ]
     },
@@ -2537,7 +3549,7 @@ const KIT = {
      "style": "H3",
      "runs": [
       {
-       "t": "What is the deadline to submit?"
+       "t": "Can I still submit?"
       }
      ]
     },
@@ -2545,7 +3557,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "September 9th, 2026"
+       "t": "Not for 2026. Submissions closed on September 25th, 2026. Join the mailing list to hear when the next open call begins."
       }
      ]
     },
@@ -2753,7 +3765,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "The 2026 Hotlist is one list of 20-25 projects, mixing formats within: documentary feature, documentary short, podcast, series, and reality. There's no fixed number of slots per format. We're building the strongest possible slate, wherever it comes from."
+       "t": "The 2026 Hotlist is one list of 23 projects, mixing formats within: documentary feature, documentary short, podcast, series, and reality. There's no fixed number of slots per format. We're building the strongest possible slate, wherever it comes from."
       }
      ]
     },
@@ -2777,7 +3789,7 @@ const KIT = {
      "style": "H3",
      "runs": [
       {
-       "t": "What happens to strong projects that don't make the final 20-25?"
+       "t": "What happens to strong projects that don't make the final 23?"
       }
      ]
     },
@@ -2817,7 +3829,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "We'll reach out directly with next steps and a timeline for the list going public."
+       "t": "We reach out directly to selected teams with next steps before the list goes public."
       }
      ]
     },
@@ -2897,7 +3909,7 @@ const KIT = {
      "style": "H3",
      "runs": [
       {
-       "t": "When do submissions open?"
+       "t": "When is the next open call?"
       }
      ]
     },
@@ -2905,7 +3917,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "Now open."
+       "t": "We'll announce it to the mailing list first."
       }
      ]
     },
@@ -2913,7 +3925,7 @@ const KIT = {
      "style": "H3",
      "runs": [
       {
-       "t": "When will the Nonfiction Hotlist be released?"
+       "t": "When will the 2026 Hotlist be released?"
       }
      ]
     },
@@ -2921,7 +3933,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "November."
+       "t": "Soon. Newsletter subscribers will see it first."
       }
      ]
     },
@@ -2944,11 +3956,11 @@ const KIT = {
        "href": "https://nonfictionhotlist.com/the-2025-hotlist/"
       },
       {
-       "t": "please check it out before submitting. "
+       "t": ", take a look. "
       },
       {
        "t": "Join the mailing list here to receive it.",
-       "href": "https://nonfictionhotlist.com/#contact"
+       "href": "https://nonfictionhotlist.com/#subscribe"
       }
      ]
     },
@@ -2992,7 +4004,7 @@ const KIT = {
      "style": "H2",
      "runs": [
       {
-       "t": "Submissions"
+       "t": "Get the list first"
       }
      ]
     },
@@ -3000,7 +4012,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "Submit your documentary feature, short, series, podcast, or reality project, still in progress. Every submission gets genuine consideration from nonfiction professionals, reviewed for craft, originality, impact and potential."
+       "t": "Submissions for 2026 are closed. The list goes to our newsletter before anywhere else, along with news of the next open call."
       }
      ]
     },
@@ -3008,7 +4020,7 @@ const KIT = {
      "style": "MARKER",
      "runs": [
       {
-       "t": "[button: Submit Here | /submit2026/]"
+       "t": "[button: Get Notified | /#subscribe]"
       }
      ]
     }
@@ -3948,59 +4960,9 @@ const KIT = {
    ]
   },
   {
-   "file": "2026-05-28-indiewire",
-   "title": "Indiewire",
-   "date": "2026-05-28",
-   "path": "/news/indiewire/",
-   "image": "screenshot-2026-05-28-at-2.18.40-pm.png",
-   "excerpt": "Hot List founder Adam Neuhaus is urging filmmakers to create audience, content, and business infrastructure long before a premiere.",
-   "doc": [
-    {
-     "style": "MARKER",
-     "runs": [
-      {
-       "t": "[image: screenshot-2026-05-28-at-2.18.40-pm.png]"
-      }
-     ]
-    },
-    {
-     "style": "P",
-     "runs": [
-      {
-       "t": "Hot List founder Adam Neuhaus is urging filmmakers to create audience, content, and business infrastructure long before a premiere."
-      }
-     ]
-    },
-    {
-     "style": "P",
-     "runs": [
-      {
-       "t": "By "
-      },
-      {
-       "t": "Dana Harris-Bridson",
-       "href": "https://www.indiewire.com/author/dana-harris/"
-      }
-     ]
-    },
-    {
-     "style": "H4",
-     "runs": [
-      {
-       "t": "Read the whole article "
-      },
-      {
-       "t": "here.",
-       "href": "https://www.indiewire.com/news/analysis/nonfiction-hot-list-adam-neuhaus-documentary-1235190113/"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "file": "2026-05-28-yahoo-inc",
+   "file": "2026-01-13-yahoo-inc",
    "title": "Yahoo Inc",
-   "date": "2026-05-28",
+   "date": "2026-01-13",
    "path": "/news/yahoo-inc/",
    "image": "screenshot-2026-05-28-at-2.23.27-pm.png",
    "excerpt": "Yahoo Media Group and The Nonfiction Hotlist are teaming up to create a new pathway for nonfiction filmmakers to showcase their work to a global audience. Through the partnership, Yahoo will continue to grow its video offering by promoting and distributing 20 short documentary films curated from open call submissions.",
@@ -4102,9 +5064,63 @@ const KIT = {
      ]
     }
    ]
+  },
+  {
+   "file": "2026-04-22-indiewire",
+   "title": "Indiewire",
+   "date": "2026-04-22",
+   "path": "/news/indiewire/",
+   "image": "screenshot-2026-05-28-at-2.18.40-pm.png",
+   "excerpt": "Hot List founder Adam Neuhaus is urging filmmakers to create audience, content, and business infrastructure long before a premiere.",
+   "doc": [
+    {
+     "style": "MARKER",
+     "runs": [
+      {
+       "t": "[image: screenshot-2026-05-28-at-2.18.40-pm.png]"
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Hot List founder Adam Neuhaus is urging filmmakers to create audience, content, and business infrastructure long before a premiere."
+      }
+     ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "By "
+      },
+      {
+       "t": "Dana Harris-Bridson",
+       "href": "https://www.indiewire.com/author/dana-harris/"
+      }
+     ]
+    },
+    {
+     "style": "H4",
+     "runs": [
+      {
+       "t": "Read the whole article "
+      },
+      {
+       "t": "here.",
+       "href": "https://www.indiewire.com/news/analysis/nonfiction-hot-list-adam-neuhaus-documentary-1235190113/"
+      }
+     ]
+    }
+   ]
   }
  ],
  "media": [
+  {
+   "name": "aca-logo.png",
+   "url": "https://atlanticcenterforthearts.org/wp-content/uploads/2024/08/LOGO-ACA-large.png?format=2500w"
+  },
   {
    "name": "nfh-x-yahoo-options-2.png",
    "url": "https://images.squarespace-cdn.com/content/v1/6924b498b48ca60c1fc8e5af/ca041625-8c51-4e72-8269-fd91df609c7b/NFH+x+Yahoo+Options.png?format=2500w"
@@ -4181,6 +5197,8 @@ const TABS = {
     note: "One row per page. Address is the web address, like /contributors/ (start and end with /). Description is the line search engines show. The Doc column is filled in for you." },
   News: { cols: ["Title", "Date", "Address", "Listing image", "Excerpt", "Doc"], widths: [220, 110, 220, 220, 460, 300], rows: 100,
     note: "One row per post, any order (the site lists newest first). Date as 2026-05-28. Address like /news/indiewire/. Listing image is a file name from the Media folder. The Doc column is filled in for you." },
+  Press: { cols: ["Date", "Outlet", "Headline", "Link", "Summary", "Group", "Project", "Newsletter"], widths: [110, 160, 360, 300, 380, 180, 220, 100], rows: 150,
+    note: "One row per article, in any order (the site lists newest first). Date as 2026-03-14, or 2026-03 if only the month is known. Headline exactly as published. Link is the article, or a post on this site like /news/deadline/, which shows as a card with its image. Group is the filter tab on the News page; separate two with a comma. Project is the film or series it covers. Newsletter: yes for paid newsletters." },
   Menu: { cols: ["Label", "Link", "Under"], widths: [220, 360, 220], rows: 30,
     note: "The menu at the top of every page, in order. Leave Link empty for a heading that opens a list; put that heading's label in Under for the items below it." },
   Footer: { cols: ["Column", "Label", "Link"], widths: [220, 260, 360], rows: 30,
@@ -4374,6 +5392,7 @@ function makeGuide_(root) {
   H("Adding a page or a post");
   L("Add a row to the Pages or News tab in the Site sheet. Within about 10 minutes its Doc appears in 01 Pages or 02 News, linked in the row's Doc column. Write in that Doc.");
   L("A new page shows up in the menu only once it's added to the Menu tab.");
+  L("Press coverage that links to another site needs no Doc: add a row to the Press tab. It appears on the News page under the filter tab named in its Group column.");
   H("If something doesn't show up");
   L("A change that breaks a rule (a [button] without a link, an [image] that isn't in Media, a [faq] without [end faq]) is skipped, and the page keeps its previous text. The site owner gets an email listing what was skipped.");
   L(`To publish right away, the site owner can run the Publish workflow: ${KIT.repoUrl}/actions`);
@@ -4402,6 +5421,7 @@ function makeSiteSheet_(root) {
     tabs[name] = sh.getSheetId();
   }
   const rows = (name, values) => { if (values.length) ss.getSheetByName(name).getRange(FIRST_ROW, 1, values.length, TABS[name].cols.length).setValues(values); };
+  rows("Press", KIT.press);
   rows("Menu", KIT.site.menu);
   rows("Footer", KIT.site.footer);
   rows("Settings", KIT.site.settings);

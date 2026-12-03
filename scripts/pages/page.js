@@ -23,6 +23,7 @@ const blocks = require("../lib/blocks");
 const { barHTML, footerHTML, ARROW, esc } = require("../lib/chrome");
 const { FORMS } = require("../lib/address");
 const { analyticsHTML } = require("../lib/analytics");
+const { pressId } = require("../lib/press");
 
 const PAGES = {
   "/the-2026-hotlist/": { year: "2026" },
@@ -184,15 +185,53 @@ function embedSection(p) {
 </section>`;
 }
 
-function newsSection(news) {
-  const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).toLowerCase();
-  return `<section class="pg-section pg-white">
-  <div class="nfh-wrap pg-news">${news.map(n => `<a class="pg-news__card" href="${esc(n.meta.path)}">
+// The News page: filter tabs (one per Group in the Press tab), news posts as cards with their image,
+// and the rest of the press as a list of links out. A news post that's in the Press tab takes its
+// headline, summary and groups from there; one that isn't shows under All only.
+function newsSection(news, press = []) {
+  const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  const fmt = d => { const [y, m, day] = d.split("-"); return `${MONTHS[+m - 1]}${day ? " " + +day + "," : ""} ${y}`; };
+  const slug = g => g.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const groups = [...new Set(press.flatMap(p => p.groups))];
+  const byLink = Object.fromEntries(press.filter(p => p.link.startsWith("/news/")).map(p => [p.link, p]));
+  const cards = news.map(n => ({ n, p: byLink[n.meta.path] }));
+  const items = press.filter(p => !p.link.startsWith("/news/")).sort((a, b) => b.date.localeCompare(a.date));
+  const tags = p => p ? p.groups.map(slug).join(" ") : "";
+  // Thumbnails saved by scripts/press-images.js; a row without one is listed without a picture.
+  const thumb = p => { const f = `/press-img/${pressId(p.link)}.jpg`;
+    return fs.existsSync(path.join(__dirname, "../../content", f)) ? `<a class="pg-press__img nfh-frame" href="${esc(p.link)}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${f}" alt="" loading="lazy" decoding="async" width="800" height="500"></a>` : ""; };
+  const tabs = groups.length ? `<div class="pg-press__tabs" role="group" aria-label="Show news about">
+    <button type="button" aria-pressed="true" data-group="">All</button>${groups.map(g => `
+    <button type="button" aria-pressed="false" data-group="${slug(g)}">${esc(g)}</button>`).join("")}
+  </div>` : "";
+  return `<section class="pg-section pg-white pg-press">
+  <div class="nfh-wrap">
+  ${tabs}
+  <div class="pg-news">${cards.map(({ n, p }) => `<a class="pg-news__card" href="${esc(n.meta.path)}" data-groups="${tags(p)}">
       <span class="nfh-frame pg-news__img">${n.meta.image ? `<img src="${esc(n.meta.image)}" alt="" loading="lazy" decoding="async">` : ""}</span>
-      <time class="nfh-label nfh-label--forest" datetime="${n.meta.date}">${fmt(n.meta.date)}</time>
-      <h2 class="nfh-h nfh-h--card">${esc(n.meta.title)}</h2>
-      <p>${esc(n.meta.excerpt)}</p>
+      <span class="nfh-label nfh-label--forest">${p ? esc(p.outlet) + " · " : ""}<time datetime="${n.meta.date}">${fmt(n.meta.date)}</time></span>
+      <h2 class="nfh-h nfh-h--card">${esc(p ? p.headline : n.meta.title)}</h2>
+      <p>${esc(p && p.summary ? p.summary : n.meta.excerpt)}</p>
     </a>`).join("\n    ")}</div>
+  ${items.length ? `<ul class="pg-press__list">${items.map(p => `
+    <li data-groups="${tags(p)}">${thumb(p)}<div>
+      <p class="pg-press__meta"><span class="pg-press__outlet">${esc(p.outlet)}</span> · <time datetime="${p.date}">${fmt(p.date)}</time>${p.newsletter ? ` · <span class="pg-press__tag">newsletter</span>` : ""}</p>
+      <h3><a href="${esc(p.link)}" rel="noopener">${esc(p.headline)}<span class="pg-press__out" aria-hidden="true"> ↗</span></a></h3>
+      ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
+      ${p.projects.length ? `<p class="pg-press__projects">${p.projects.map(x => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
+    </div></li>`).join("")}
+  </ul>` : ""}
+  </div>
+  ${tabs ? `<script>(() => {
+    const root = document.currentScript.closest(".pg-press"), btns = root.querySelectorAll(".pg-press__tabs button");
+    const show = g => {
+      btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.group === g)));
+      root.querySelectorAll("[data-groups]").forEach(el => { el.hidden = !!g && !el.dataset.groups.split(" ").includes(g); });
+      root.querySelector(".pg-news").hidden = !!g && !root.querySelector(".pg-news > :not([hidden])");
+    };
+    btns.forEach(b => b.addEventListener("click", () => { show(b.dataset.group); history.replaceState(null, "", b.dataset.group ? "#" + b.dataset.group : location.pathname); }));
+    const h = location.hash.slice(1); if (h && root.querySelector('[data-group="' + CSS.escape(h) + '"]')) show(h);
+  })();</script>` : ""}
 </section>`;
 }
 
@@ -372,7 +411,7 @@ function renderBody(text, meta, cfg, ctx) {
     }
     lastFaq = null;
     if (p.embed) out.push(embedSection(p));
-    else if (p.newsList) out.push(newsSection(ctx.news));
+    else if (p.newsList) out.push(newsSection(ctx.news, ctx.press));
     else if (p.form) out.push(formSection(p, ctx.forms));
     else if (p.names.length >= 6) out.push(namesSection(p));
     else if (p.marquee.length && !p.heading && !p.prose.length) out.push(chipsSection(p));

@@ -8,7 +8,7 @@
 const fs = require("fs");
 const path = require("path");
 const { fromExport, toMarkdown, check, MARKER } = require("./convert");
-const { C, parse, format, read, pageFile, newsFile, rowsToSite } = require("./site-files");
+const { C, parse, format, read, pageFile, newsFile, rowsToSite, rowsToPress } = require("./site-files");
 const { read: readHome } = require("../pages/home-copy");
 const { encode, videoName, hasFfmpeg } = require("../lib/video");
 const os = require("os");
@@ -80,7 +80,9 @@ const siteName = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().r
     .map(r => ({ kind: clean(r[0]), key: clean(r[1]), fileId: clean(r[3]), tabs: JSON.parse(clean(r[4]) || "{}"), folder: clean(r[5]), updated: clean(r[6]) }));
   const S = manifest.find(m => m.kind === "site");
   if (!S) throw new Error("the manifest lists no Site sheet");
-  const tab = async name => body(parseCsv(await sheetCsv(S.fileId, S.tabs[name])), { Pages: "Title", News: "Title", Menu: "Label", Footer: "Column", Settings: "Setting" }[name]);
+  const tab = async name => body(parseCsv(await sheetCsv(S.fileId, S.tabs[name])), { Pages: "Title", News: "Title", Press: "Date", Menu: "Label", Footer: "Column", Settings: "Setting" }[name]);
+  // The Press tab was added to the live sheet after the kit was built, so its tab id is kept here.
+  if (S.tabs.Press == null && !fromDir) S.tabs = { ...S.tabs, Press: 731045 };
   const isVideo = m => /^video\//.test(m.tabs.mime || "");
   const mediaRows = manifest.filter(m => m.kind === "media" && !isVideo(m));
   const videoRows = manifest.filter(m => m.kind === "media" && isVideo(m));
@@ -158,6 +160,14 @@ const siteName = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().r
     if (!prev || prev.file !== file || format(prev.meta, prev.body) !== next) { writes.push([path.join(C, "news", file + ".md"), next]); changed.push(title); }
   }
   if (newsRows) for (const n of oldNews) if (!seenNews.has(n.file) && !removes.includes(path.join(C, "news", n.file + ".md"))) warn(`News "${n.meta.title}"`, "is not in the News tab; kept it on the site");
+
+  // Press: links to coverage elsewhere, listed on the News page.
+  const pressRows = await readTab("Press");
+  if (pressRows) {
+    const PRESS = path.join(C, "press.json");
+    const a = JSON.stringify(rowsToPress(pressRows, warn), null, 1) + "\n";
+    if (!fs.existsSync(PRESS) || a !== fs.readFileSync(PRESS, "utf8")) { writes.push([PRESS, a]); changed.push("Press"); }
+  }
 
   // Menu, footer, settings
   try {

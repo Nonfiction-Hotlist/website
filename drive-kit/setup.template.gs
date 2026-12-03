@@ -6,7 +6,7 @@
  *   01 Pages/                    one Google Doc per page
  *   02 News/                     one Google Doc per news post
  *   Media/                       images the pages use
- *   Site                         Google Sheet: Pages, News, Menu, Footer, Settings
+ *   Site                         Google Sheet: Pages, News, Press, Menu, Footer, Settings
  *   Site manifest (do not edit)  the map the website reads
  *
  * How to run: script.google.com > New project > paste this file > select buildKit > Run.
@@ -31,6 +31,8 @@ const TABS = {
     note: "One row per page. Address is the web address, like /contributors/ (start and end with /). Description is the line search engines show. The Doc column is filled in for you." },
   News: { cols: ["Title", "Date", "Address", "Listing image", "Excerpt", "Doc"], widths: [220, 110, 220, 220, 460, 300], rows: 100,
     note: "One row per post, any order (the site lists newest first). Date as 2026-05-28. Address like /news/indiewire/. Listing image is a file name from the Media folder. The Doc column is filled in for you." },
+  Press: { cols: ["Date", "Outlet", "Headline", "Link", "Summary", "Group", "Project", "Newsletter"], widths: [110, 160, 360, 300, 380, 180, 220, 100], rows: 150,
+    note: "One row per article, in any order (the site lists newest first). Date as 2026-03-14, or 2026-03 if only the month is known. Headline exactly as published. Link is the article, or a post on this site like /news/deadline/, which shows as a card with its image. Group is the filter tab on the News page; separate two with a comma. Project is the film or series it covers. Newsletter: yes for paid newsletters." },
   Menu: { cols: ["Label", "Link", "Under"], widths: [220, 360, 220], rows: 30,
     note: "The menu at the top of every page, in order. Leave Link empty for a heading that opens a list; put that heading's label in Under for the items below it." },
   Footer: { cols: ["Column", "Label", "Link"], widths: [220, 260, 360], rows: 30,
@@ -224,6 +226,7 @@ function makeGuide_(root) {
   H("Adding a page or a post");
   L("Add a row to the Pages or News tab in the Site sheet. Within about 10 minutes its Doc appears in 01 Pages or 02 News, linked in the row's Doc column. Write in that Doc.");
   L("A new page shows up in the menu only once it's added to the Menu tab.");
+  L("Press coverage that links to another site needs no Doc: add a row to the Press tab. It appears on the News page under the filter tab named in its Group column.");
   H("If something doesn't show up");
   L("A change that breaks a rule (a [button] without a link, an [image] that isn't in Media, a [faq] without [end faq]) is skipped, and the page keeps its previous text. The site owner gets an email listing what was skipped.");
   L(`To publish right away, the site owner can run the Publish workflow: ${KIT.repoUrl}/actions`);
@@ -252,6 +255,7 @@ function makeSiteSheet_(root) {
     tabs[name] = sh.getSheetId();
   }
   const rows = (name, values) => { if (values.length) ss.getSheetByName(name).getRange(FIRST_ROW, 1, values.length, TABS[name].cols.length).setValues(values); };
+  rows("Press", KIT.press);
   rows("Menu", KIT.site.menu);
   rows("Footer", KIT.site.footer);
   rows("Settings", KIT.site.settings);

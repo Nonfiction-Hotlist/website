@@ -130,7 +130,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 // The homepage is the redesigned one (scripts/pages/home.js, from the design canvas). The other pages
 // still use src/layout.html until they're redesigned too.
 // The other pages and news posts use the same design lines (scripts/pages/page.js).
-const ctx = { news, forms };
+const press = fs.existsSync(path.join(C, "press.json")) ? JSON.parse(fs.readFileSync(path.join(C, "press.json"), "utf8")) : [];
+const ctx = { news, forms, press };
 // The homepage uses the studio design: section shadows, parallax and the travelling period (nfh.js).
 for (const p of pages) write(p.meta.path, p.meta.path === "/" ? homePage(site, { studio: true }) : designedPage(site, p.meta, p.body, ctx));
 for (const n of news) write(n.meta.path, articlePage(site, n));
@@ -144,7 +145,7 @@ for (const [from, to] of Object.entries(redirects)) {
   write(from, `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"><p>This page moved to <a href="${esc(to)}">${esc(to)}</a>.</p>`);
 }
 
-for (const d of ["media", "files", "video", "img"]) if (fs.existsSync(path.join(C, d))) fs.cpSync(path.join(C, d), path.join(OUT, d), { recursive: true, filter: f => !path.basename(f).startsWith(".") });
+for (const d of ["media", "files", "video", "img", "press-img"]) if (fs.existsSync(path.join(C, d))) fs.cpSync(path.join(C, d), path.join(OUT, d), { recursive: true, filter: f => !path.basename(f).startsWith(".") });
 // The shared brand kit (styles, fonts, logos, script) at /brand/v1/, and the homepage's own styles.
 buildBrand(OUT);
 // Browsers ask for /favicon.ico on their own; the 32px PNG answers.

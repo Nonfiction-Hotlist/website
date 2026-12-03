@@ -63,4 +63,20 @@ function rowsToSite(rows, prev) {
   };
 }
 
-module.exports = { C, parse, format, read, pageFile, newsFile, siteToRows, rowsToSite };
+// Press tab rows <-> content/press.json (the News page's links to coverage elsewhere).
+const list = s => String(s || "").split(",").map(x => x.trim()).filter(Boolean);
+const pressToRows = items => items.map(i => [i.date, i.outlet, i.headline, i.link, i.summary, i.groups.join(", "), i.projects.join(", "), i.newsletter ? "yes" : ""]);
+// Rows with a problem are left out and reported through warn(where, message).
+function rowsToPress(rows, warn) {
+  const out = [];
+  rows.forEach(([date, outlet, headline, link, summary, group, project, newsletter]) => {
+    const where = `Press tab, "${headline || outlet || date}"`;
+    if (!date || !outlet || !headline || !link) return warn(where, "needs a Date, Outlet, Headline and Link");
+    if (!/^\d{4}-\d{2}(-\d{2})?$/.test(date)) return warn(where, `date "${date}" should look like 2026-03-14, or 2026-03 for a month`);
+    if (!/^(https?:\/\/\S+|\/news\/[a-z0-9-]+\/)$/.test(link)) return warn(where, `link "${link}" should be a full web address, or a news post like /news/deadline/`);
+    out.push({ date, outlet, headline, link, summary: summary || "", groups: list(group), projects: list(project), newsletter: /^(yes|y|true|x)$/i.test(newsletter || "") });
+  });
+  return out;
+}
+
+module.exports = { C, parse, format, read, pageFile, newsFile, siteToRows, rowsToSite, pressToRows, rowsToPress };

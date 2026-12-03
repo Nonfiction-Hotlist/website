@@ -4,7 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const { toModel } = require("./convert");
-const { read, siteToRows } = require("./site-files");
+const { read, siteToRows, pressToRows } = require("./site-files");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "site.json"), "utf8"));
@@ -29,6 +29,7 @@ const KIT = {
   siteUrl: site.origin,
   repoUrl: "https://github.com/Nonfiction-Hotlist/website",
   site: siteToRows(site),
+  press: pressToRows(JSON.parse(fs.readFileSync(path.join(ROOT, "content", "press.json"), "utf8"))),
   pages, news, media
 };
 const tpl = fs.readFileSync(path.join(ROOT, "drive-kit", "setup.template.gs"), "utf8");
