@@ -3,7 +3,7 @@
   "date": "2026-04-22",
   "outlet": "IndieWire",
   "headline": "Your Documentary Is Not Enough. The Nonfiction Hot List Has a Plan.",
-  "link": "/news/indiewire/",
+  "link": "https://www.indiewire.com/news/analysis/nonfiction-hot-list-adam-neuhaus-documentary-1235190113/",
   "summary": "Adam Neuhaus on building an audience and a business long before a premiere. By Dana Harris-Bridson.",
   "groups": [
    "About the Hotlist"
@@ -27,7 +27,7 @@
   "date": "2025-03-10",
   "outlet": "Realscreen",
   "headline": "Team behind inaugural Nonfiction Hotlist unveils projects",
-  "link": "/news/realscreen/",
+  "link": "https://realscreen.com/2025/03/10/team-behind-inaugural-nonfiction-hotlist-unveils-projects/",
   "summary": "The announcement of the first Hotlist and its projects.",
   "groups": [
    "About the Hotlist"
@@ -39,7 +39,7 @@
   "date": "2025-04-01",
   "outlet": "Pure Nonfiction",
   "headline": "What's Behind The Nonfiction Hotlist?",
-  "link": "/news/pure-nonfiction/",
+  "link": "https://purenonfiction.substack.com/p/whats-behind-the-nonfiction-hotlist",
   "summary": "Adam Neuhaus, Isis Masoud and Carol Paik on how the first list came together, with the full 2025 list.",
   "groups": [
    "About the Hotlist"
@@ -111,7 +111,7 @@
   "date": "2026-01-13",
   "outlet": "Deadline",
   "headline": "Yahoo And The Nonfiction Hotlist Team Up For Distribution Of Documentary Shorts: Filmmakers To Receive Compensation, Worldwide Exposure",
-  "link": "/news/deadline/",
+  "link": "https://deadline.com/2026/01/yahoo-nonfiction-hotlist-documentary-distribution-announcement-1236681501/",
   "summary": "The partnership announced: 20 short docs, paid for and distributed by Yahoo.",
   "groups": [
    "Yahoo x NFH"
@@ -123,7 +123,7 @@
   "date": "2026-01-13",
   "outlet": "Yahoo Inc",
   "headline": "Yahoo Media Group and The Nonfiction Hotlist Partner to Expand Reach and Recognition for Documentary Short Films",
-  "link": "/news/yahoo-inc/",
+  "link": "https://www.yahooinc.com/press/yahoo-media-group-and-the-nonfiction-hotlist-partner-to-expand-reach-and-recognition-for-documentary-short-films",
   "summary": "Yahoo's announcement of the partnership and the open call.",
   "groups": [
    "Yahoo x NFH"
@@ -397,6 +397,20 @@
   ],
   "projects": [
    "A City in the Forest"
+  ],
+  "newsletter": false
+ },
+ {
+  "date": "2026-04-24",
+  "outlet": "KERA",
+  "headline": "For Dallas country singer Joshua Ray Walker, cancer was a wake-up call",
+  "link": "https://www.kera.org/2026/04/24/for-dallas-country-singer-joshua-ray-walker-cancer-was-a-wake-up-call/",
+  "summary": "North Texas public radio talks with Joshua Ray Walker before the film premiered at the Dallas International Film Festival.",
+  "groups": [
+   "2025 list projects"
+  ],
+  "projects": [
+   "Thank You for Listening"
   ],
   "newsletter": false
  }

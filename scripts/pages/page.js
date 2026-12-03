@@ -192,9 +192,11 @@ function newsSection(news, press = []) {
   const fmt = d => { const [y, m, day] = d.split("-"); return `${MONTHS[+m - 1]}${day ? " " + +day + "," : ""} ${y}`; };
   const slug = g => g.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const groups = [...new Set(press.flatMap(p => p.groups))];
-  // News posts on this site join the list like any other link, with their listing image.
+  // A news post on this site is listed only when no Press row covers it: a row linking to the post,
+  // or to the article the post is a copy of. A row linking to the post shows the post's listing image.
   const byLink = Object.fromEntries(press.filter(p => p.link.startsWith("/news/")).map(p => [p.link, p]));
-  const posts = news.map(n => { const p = byLink[n.meta.path];
+  const covered = n => press.some(p => !p.link.startsWith("/news/") && n.body.includes(p.link));
+  const posts = news.filter(n => !covered(n)).map(n => { const p = byLink[n.meta.path];
     return p ? { ...p, date: n.meta.date, image: n.meta.image } : { date: n.meta.date, outlet: n.meta.title, headline: n.meta.title, link: n.meta.path, summary: n.meta.excerpt || "", groups: [], projects: [], newsletter: false, image: n.meta.image }; });
   const items = [...posts, ...press.filter(p => !p.link.startsWith("/news/"))].sort((a, b) => b.date.localeCompare(a.date));
   const tags = p => p ? p.groups.map(slug).join(" ") : "";
