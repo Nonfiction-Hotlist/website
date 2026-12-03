@@ -35,7 +35,16 @@ const videos = fs.existsSync(path.join(C, "video")) ? fs.readdirSync(path.join(C
 const pageProblems = title => problems.filter(p => p.includes(`"${title}"`));
 
 // Visitor numbers from GoatCounter (scripts/lib/gc-stats.js); null without GOATCOUNTER_TOKEN.
-const st = (() => { try { return JSON.parse(execFileSync("node", [path.join(__dirname, "lib", "gc-stats.js")], { encoding: "utf8", env: process.env })); } catch (e) { return { error: e.message }; } })();
+// The last good numbers are kept in .cache/gc-stats.json (carried between publish runs by the workflow's
+// cache), so if GoatCounter can't be reached, the dashboard shows those, marked with when they're from.
+const STATS_CACHE = path.join(ROOT, ".cache", "gc-stats.json");
+let st = (() => { try { return JSON.parse(execFileSync("node", [path.join(__dirname, "lib", "gc-stats.js")], { encoding: "utf8", env: process.env })); } catch (e) { return { error: e.message }; } })();
+if (st && !st.error) {
+  st.fetchedAt = new Date().toISOString();
+  try { fs.mkdirSync(path.dirname(STATS_CACHE), { recursive: true }); fs.writeFileSync(STATS_CACHE, JSON.stringify(st)); } catch (e) {}
+} else if (st && st.error) {
+  try { const old = JSON.parse(fs.readFileSync(STATS_CACHE, "utf8")); if (old && old.all) st = { ...old, stale: st.error }; } catch (e) {}
+}
 if (st) console.log(st.error ? `visitor numbers unavailable: ${st.error}` : `visitor numbers: website ${st.all.site}, lists ${JSON.stringify(st.all.years)}, pdf ${JSON.stringify(st.all.pdf)}`);
 const n = v => Number(v || 0).toLocaleString("en-US");
 
@@ -77,7 +86,7 @@ const visitors = !st ? "" : st.error
       <div><h3>Where visitors came from <em>30 days</em></h3>${bars(st.refs, r => esc(r.name))}</div>
     </div>
     </details>
-    <p class="vfoot">Totals since ${new Date(st.since).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}. Updated ${new Date().toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} New York time, every morning and whenever the site publishes. No cookies, no personal data. Google Analytics counts separately (only visitors who allow it); see its reports at <a href="https://analytics.google.com/" target="_blank" rel="noopener">analytics.google.com</a>.</p>
+    <p class="vfoot">Totals since ${new Date(st.since).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}. ${st.stale ? `<b>GoatCounter couldn't be reached this time (${esc(st.stale)}), so these are the numbers from ` : "Updated "}${new Date(st.fetchedAt || Date.now()).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} New York time${st.stale ? ".</b> They refresh on the next build. Normally they update" : ","} every morning and whenever the site publishes. No cookies, no personal data. Google Analytics counts separately (only visitors who allow it); see its reports at <a href="https://analytics.google.com/" target="_blank" rel="noopener">analytics.google.com</a>.</p>
   </div>`);
 
 // One card per page or post: its preview (opens the live page), title, address, when it changed, and Edit.

@@ -14,7 +14,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 async function get(p) {
   let res;
   for (let attempt = 1; ; attempt++) {
-    res = await fetch(GC + p, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
+    // A connection that fails outright (a network blip on the build machine) is tried again too.
+    try { res = await fetch(GC + p, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, signal: AbortSignal.timeout(20000) }); }
+    catch (e) { if (attempt >= 4) throw e; await wait(2000 * attempt); continue; }
     if (res.ok || attempt >= 4 || ![404, 429, 500, 502, 503].includes(res.status)) break;
     await wait(1500 * attempt);
   }

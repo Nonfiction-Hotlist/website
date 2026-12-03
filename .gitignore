@@ -4,3 +4,4 @@ site/
 capture/raw/
 .kit-test/
 .canvas-assets/
+.cache/

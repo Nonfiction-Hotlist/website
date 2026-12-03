@@ -96,12 +96,27 @@ jobs:
         if: steps.decide.outputs.publish == 'true'
         continue-on-error: true
         run: node scripts/press-images.js
+      # The dashboard's last good visitor numbers, kept between runs (shown if GoatCounter can't be reached).
+      - name: Restore last visitor numbers
+        if: steps.decide.outputs.publish == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/gc-stats.json
+          key: gc-stats-${{ github.run_id }}
+          restore-keys: gc-stats-
       - name: Build and check
         if: steps.decide.outputs.publish == 'true'
         env:
           DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: npm run release
+      - name: Save visitor numbers
+        if: steps.decide.outputs.publish == 'true' && hashFiles('.cache/gc-stats.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/gc-stats.json
+          key: gc-stats-${{ github.run_id }}
 
       - name: Commit changes from Drive
         if: steps.decide.outputs.publish == 'true'
