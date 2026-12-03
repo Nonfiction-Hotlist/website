@@ -33,6 +33,7 @@ const PAGES = {
   "/yahooxnfh1/": { theme: "yahoo" },
   "/yahooxnfh/submit/": { theme: "yahoo" },
   "/yahooxnfh/reviewer/": { theme: "yahoo" },
+  "/retreat/": { theme: "aca", retreat: true },
   "/terms-of-use/": { legal: true, photo: "banner-terms" },
   "/privacy-policy/": { legal: true, photo: "banner-privacy" },
   "/submission-agreement/": { legal: true, photo: "banner-agreement" }
@@ -297,10 +298,67 @@ function filmsSection() {
   return jump + "\n\n" + cats;
 }
 
+/* ---------- the Nonfiction Hotlist Retreat (with the Atlantic Center for the Arts) ---------- */
+// ACA's look: the slanted black block of its logo, its indigo, and the cedar and silver of the campus.
+// Four sections from the page's Doc, in order: the hero (logo, headline, intro, apply), the retreat
+// (text and the formats, which drift past in outline type), the place (campus photo in the slanted
+// frame, text, and the artists ACA has hosted), and the apply band.
+function retreatBody(sections) {
+  const { img } = require("../lib/img");
+  const [h, r, place, cta] = sections.map(analyze);
+  const logo = h.images.find(im => isGraphic(im.src));
+  const apply = (h.buttons[0] || (cta && cta.buttons[0]) || {}).href || "#";
+  const drift = list => { const row = list.map(x => `<span>${esc(x)}</span>`).join("<i aria-hidden=\"true\">/</i>"); return `<div class="aca-drift" aria-hidden="true"><div class="aca-drift__track">${row}<i>/</i>${row}<i>/</i></div></div>`; };
+  const hero = `<section class="aca-hero nfh-dark" aria-label="${esc(h.heading || "The Nonfiction Hotlist Retreat")}">
+  ${img("aca-roofs", { cls: "aca-hero__bg", alt: "", sizes: "100vw", lazy: false })}
+  <div class="nfh-wrap aca-hero__in">
+    <div class="aca-lockup"><span class="aca-lockup__nfh">nonfiction hotlist</span><span class="aca-lockup__x" aria-hidden="true">&times;</span>${logo ? `<span class="aca-lockup__logo"><img src="${esc(logo.src)}" alt="${esc(logo.alt || "Atlantic Center for the Arts")}"></span>` : ""}</div>
+    <h1 class="nfh-h aca-hero__h">${esc(h.heading || "the nonfiction hotlist retreat")}</h1>
+    <div class="aca-hero__row">
+      <div class="aca-hero__intro">${parse(h.prose, h.links, "nfh-btn--light")}</div>
+      <div class="nfh-btns"><a class="nfh-btn aca-apply" href="${esc(apply)}" target="_blank" rel="noopener">apply here${ARROW}</a><a class="nfh-btn nfh-btn--ghost" href="#the-retreat">about the retreat</a></div>
+    </div>
+    <dl class="aca-stats">
+      <div><dt>dates</dt><dd>feb 7&ndash;27</dd><dd class="aca-stats__sub">2027</dd></div>
+      <div><dt>retreat</dt><dd>3 weeks</dd><dd class="aca-stats__sub">in residence</dd></div>
+      <div><dt>preserve</dt><dd>68 acres</dd><dd class="aca-stats__sub">turnbull bay, florida</dd></div>
+      <div><dt>aca</dt><dd>since 1977</dd><dd class="aca-stats__sub">50th anniversary</dd></div>
+    </dl>
+  </div>
+</section>`;
+  const retreat = r ? `<section id="the-retreat" class="pg-section aca-retreat">
+  <div class="nfh-wrap pg-cols">
+    <div class="pg-cols__side">${headCol(r)}</div>
+    <div class="pg-prose aca-lede">${parse(r.prose, r.links)}</div>
+  </div>
+  ${r.marquee.length ? drift(r.marquee) : ""}
+</section>` : "";
+  const placeHTML = place ? `<section class="pg-section aca-place nfh-ground-black nfh-dark">
+  <div class="nfh-wrap aca-place__in">
+    <figure class="aca-block aca-place__photo">${img("retreat-campus", { alt: "The Atlantic Center for the Arts campus: silver roofs and cedar studios in the preserve", sizes: "(max-width: 760px) 100vw, 45vw" })}</figure>
+    <div class="aca-place__text">
+      ${place.heading ? `<h2 class="nfh-h nfh-h--l aca-place__h">${esc(place.heading)}</h2>` : ""}
+      <div class="pg-prose">${parse(place.prose, place.links, "nfh-btn--light")}</div>
+      ${place.marquee.length ? `<div class="aca-hosted"><p class="nfh-label">aca has hosted</p><ul>${place.marquee.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}
+    </div>
+  </div>
+</section>` : "";
+  const ctaHTML = cta ? `<section class="pg-section aca-cta nfh-dark">
+  <div class="nfh-wrap aca-cta__in">
+    <h2 class="nfh-h aca-cta__h">${esc(cta.heading || "apply")}</h2>
+    ${cta.prose.length ? `<div class="pg-prose">${parse(cta.prose, cta.links, "nfh-btn--light")}</div>` : ""}
+    <div class="nfh-btns">${cta.buttons.map(b => `<a class="nfh-btn aca-apply aca-apply--big" href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.label)}${ARROW}</a>`).join("")}
+      ${cta.names.map(n => `<a class="nfh-btn nfh-btn--ghost" href="${esc(n.href)}" target="_blank" rel="noopener">${esc(n.label)}${ARROW}</a>`).join("")}</div>
+  </div>
+</section>` : "";
+  return [hero, retreat, placeHTML, ctaHTML].join("\n\n");
+}
+
 /* ---------- page ---------- */
 function renderBody(text, meta, cfg, ctx) {
   const sections = blocks(text).filter(b => b.kind === "section" || b.text.trim()).map(b => b.kind === "section" ? b.text : `::: section\n${b.text}\n:::`)
     .map(t => blocks(t).length === 1 && blocks(t)[0].kind === "section" ? blocks(t)[0].text : t);
+  if (cfg.retreat) return retreatBody(sections);
   const used = new Set(), out = [];
   let lastFaq = null;
   sections.forEach((t, i) => {

@@ -198,3 +198,94 @@ a.yf-cat:hover { color: var(--black); box-shadow: inset 0 0 0 2px var(--black); 
 .nfh-shadows main > section { position: relative; }
 .nfh-wash { position: absolute; left: 0; right: 0; bottom: 0; height: 0; z-index: 3; pointer-events: none; visibility: hidden;
   background: linear-gradient(to top, rgba(6, 12, 9, .86) 0%, rgba(6, 12, 9, .62) 14%, rgba(6, 12, 9, .36) 38%, rgba(6, 12, 9, .14) 68%, rgba(6, 12, 9, 0) 100%); }
+
+/* ---------- The Nonfiction Hotlist Retreat, with the Atlantic Center for the Arts ----------
+   ACA's look: the slanted black block from its logo (David Carson), its indigo, and the cedar walls and
+   silver roofs of the campus. Headlines and buttons keep the Hotlist's type. */
+.nfh-theme-aca {
+  --aca-ink: #111111;            /* the logo block */
+  --aca-indigo: #30308e;         /* ACA's link color; white on it 11:1 */
+  --aca-cedar: #b4552a;          /* the studio walls; white on it 4.8:1 */
+  --aca-cedar-deep: #8f3f1c;
+  --aca-silver: #d9dde0;         /* the roofs */
+  --forest: var(--aca-indigo);   /* headlines, links and buttons on white */
+  --pine-deep: #20206a;
+  --focus-light: var(--aca-indigo);
+}
+.nfh-theme-aca .nfh-bar, .nfh-theme-aca .nfh-footer { --forest: #3a5a40; --pine-deep: #1a2821; --focus-light: #3a5a40; }
+/* The logo's shape: square on the left and top, the right side and the foot cut on a slant. */
+.aca-block { clip-path: polygon(0 0, 100% 3.5%, 96.5% 100%, 0 92%); background: var(--aca-ink); }
+
+.aca-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--aca-ink); color: var(--white); }
+.aca-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; z-index: -2;
+  transform: scale(1.06); animation: aca-drift-in 16s ease-out both; }
+@keyframes aca-drift-in { from { transform: scale(1.2) translateX(-2%); } to { transform: scale(1.06); } }
+.aca-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(17,17,17,.94) 0%, rgba(17,17,17,.82) 45%, rgba(48,48,142,.35) 100%),
+              linear-gradient(0deg, rgba(17,17,17,.92) 0%, rgba(17,17,17,0) 45%); }
+.aca-hero__in { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-block: clamp(48px, 6vw, 96px) clamp(36px, 4vw, 56px); }
+.aca-lockup { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.aca-lockup__nfh { font: 700 clamp(20px, 2.2vw, 28px)/1 var(--font-display); letter-spacing: -0.01em; }
+.aca-lockup__x { font: 400 28px/1 var(--font-display); color: var(--aca-cedar); }
+/* The ACA logo is a black block, so it sits on a silver block of the same shape, a little larger. */
+.aca-lockup__logo { display: block; width: clamp(96px, 8.5vw, 120px); filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .35)); }
+.aca-lockup__logo img { display: block; width: 100%; height: auto; }
+.aca-hero__h { --fs: clamp(48px, 7vw, 116px); --lh: .88; --ls: -0.035em; max-width: 12ch; }
+.aca-hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 48px; flex-wrap: wrap; width: 100%; }
+.aca-hero__intro { max-width: 600px; font-size: 19px; line-height: 30px; }
+.aca-hero__intro p { margin: 0; }
+.aca-hero__intro a { color: var(--white); text-decoration-color: var(--aca-cedar); text-underline-offset: 4px; }
+.aca-apply { background: var(--aca-cedar); color: var(--white); border-color: var(--aca-cedar); transition: background-color .2s, transform .2s, box-shadow .2s; }
+.aca-apply:hover, .aca-apply:focus-visible { background: var(--aca-cedar-deep); border-color: var(--aca-cedar-deep); color: var(--white); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.aca-apply--big { min-height: 60px; padding: 0 30px; font-size: 20px; }
+.aca-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; margin: 12px 0 0; }
+.aca-stats div { padding: 16px 20px 18px; background: rgba(17,17,17,.55); border-top: 3px solid var(--aca-cedar); clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%); transition: transform .3s; }
+.aca-stats div:hover { transform: translateY(-4px); }
+.aca-stats dt { font: 700 13px/18px var(--font-display); letter-spacing: .12em; color: var(--aca-silver); }
+.aca-stats dd { margin: 6px 0 0; font: 700 clamp(28px, 3vw, 44px)/1 var(--font-display); letter-spacing: -0.02em; }
+.aca-stats dd.aca-stats__sub { margin-top: 6px; font: 400 15px/20px var(--font-body); letter-spacing: 0; color: var(--aca-silver); }
+
+.aca-retreat { background: var(--white); padding-bottom: 0; }
+.aca-lede { font-size: 19px; line-height: 31px; }
+.aca-drift { overflow: hidden; margin-top: clamp(32px, 5vw, 64px); padding: 18px 0 22px; border-top: 2px solid var(--aca-ink); background: var(--aca-silver); }
+.aca-drift__track { display: flex; align-items: center; gap: 28px; width: max-content; animation: aca-slide 40s linear infinite; }
+.aca-drift span { font: 700 clamp(40px, 6vw, 84px)/1 var(--font-display); text-transform: lowercase; letter-spacing: -0.03em; color: transparent; -webkit-text-stroke: 2px var(--aca-ink); transition: color .25s; }
+.aca-drift span:nth-child(4n+1) { color: var(--aca-ink); -webkit-text-stroke: 0; }
+.aca-drift i { font: 400 clamp(40px, 6vw, 84px)/1 var(--font-display); font-style: normal; color: var(--aca-cedar); }
+.aca-drift:hover .aca-drift__track { animation-play-state: paused; }
+@keyframes aca-slide { to { transform: translateX(-50%); } }
+
+.aca-place { background: var(--aca-ink); }
+.aca-place__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.aca-place__photo { margin: 0; aspect-ratio: 4 / 5; background: #222; }
+.aca-place__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; transition: transform 1.2s ease; }
+.aca-place__photo:hover img { transform: scale(1.04); }
+.aca-place__text { display: grid; gap: 20px; min-width: 0; }
+.aca-place__h { color: var(--white); }
+.aca-place .pg-prose { color: rgba(255,255,255,.88); }
+.aca-hosted .nfh-label { color: var(--aca-silver); margin: 0 0 10px; }
+.aca-hosted ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.aca-hosted li { padding: 8px 14px 6px; background: var(--white); color: var(--aca-ink); font: 700 16px/1.2 var(--font-display); clip-path: polygon(0 0, 100% 6%, 95% 100%, 0 90%); transition: background-color .2s, color .2s, transform .2s; }
+.aca-hosted li:nth-child(3n+2) { background: var(--aca-cedar); color: var(--white); }
+.aca-hosted li:nth-child(3n) { background: var(--aca-indigo); color: var(--white); }
+.aca-hosted li:hover { transform: rotate(-2deg) scale(1.05); }
+
+.aca-cta { background: var(--aca-indigo); color: var(--white); position: relative; overflow: hidden; isolation: isolate; }
+.aca-cta::after { content: ""; position: absolute; z-index: -1; right: -6%; top: -20%; width: min(520px, 60vw); aspect-ratio: 1189 / 860; background: var(--aca-ink);
+  clip-path: polygon(0 0, 100% 3.5%, 96.5% 100%, 0 92%); transform: rotate(-6deg); opacity: .55; }
+.aca-cta__in { display: grid; gap: 22px; justify-items: start; }
+.aca-cta__h { --fs: clamp(44px, 6vw, 96px); --lh: .9; --ls: -0.03em; }
+
+@media (max-width: 760px) {
+  .aca-hero::before { background: linear-gradient(0deg, rgba(17,17,17,.96) 0%, rgba(17,17,17,.85) 60%, rgba(17,17,17,.7) 100%); }
+  .aca-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aca-stats div { padding: 12px 14px; }
+  .aca-place__in { grid-template-columns: minmax(0, 1fr); }
+  .aca-place__photo { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aca-hero__bg { animation: none; }
+  .aca-drift__track { animation: none; }
+  .aca-drift { overflow-x: auto; }
+  .aca-stats div, .aca-hosted li, .aca-place__photo img, .aca-apply { transition: none; }
+}

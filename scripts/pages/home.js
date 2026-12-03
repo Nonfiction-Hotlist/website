@@ -220,7 +220,7 @@ function programs() {
   // Anchors, photos and links by position: the Doc's three parts fill these in order.
   const slots = [
     ["yahoo", "yahoo-stage", "Yahoo x Nonfiction Hotlist with posters of the 2026 short film selections", "/yahoo/", ""],
-    ["", "retreat-campus", "Atlantic Center for the Arts campus on an ecological preserve", "mailto:info@nonfictionhotlist.com?subject=The%20retreat", "center 60%"],
+    ["", "retreat-campus", "Atlantic Center for the Arts campus on an ecological preserve", "/retreat/", "center 60%"],
     ["", "events-crowd", "A crowded Nonfiction Hotlist event", "/news/", ""],
   ];
   return `<section id="programs" class="programs nfh-ground-white">
