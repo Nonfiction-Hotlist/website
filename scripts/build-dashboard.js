@@ -70,12 +70,14 @@ const visitors = !st ? "" : st.error
       ${listYears.map(y => `<div class="vnum"><div class="k">${y} list</div><div class="v">${n(st.all.years[y])}</div><div class="s"><b>${n(st.month.years[y])}</b> in the last 30 days</div></div>`).join("")}
       <div class="vnum pdf"><div class="k">PDF downloads</div><div class="pdfs">${pdfYears.map(y => `<div><div class="v">${n(st.all.pdf[y])}</div><div class="s">${y} list · <b>${n(st.month.pdf[y])}</b> in 30 days</div></div>`).join("") || `<div class="s">None yet.</div>`}</div></div>
     </div>
+    <details class="subfold" id="visitors-detail"><summary>Top pages and where visitors came from <span class="chev" aria-hidden="true"></span></summary>
     <div class="vcols">
       <div><h3>Website pages</h3>${bars(st.sitePages, r => `<code>${esc(r.path)}</code>`)}</div>
       <div><h3>List pages</h3>${bars(st.listPages, r => `${esc(r.title || r.path)} <em>${r.year}</em>`)}</div>
       <div><h3>Where visitors came from <em>30 days</em></h3>${bars(st.refs, r => esc(r.name))}</div>
     </div>
-    <p class="vfoot">Totals since ${new Date(st.since).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}. Updated ${new Date().toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} New York time, every morning and whenever the site publishes. No cookies, no personal data.</p>
+    </details>
+    <p class="vfoot">Totals since ${new Date(st.since).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}. Updated ${new Date().toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} New York time, every morning and whenever the site publishes. No cookies, no personal data. Google Analytics counts separately (only visitors who allow it); see its reports at <a href="https://analytics.google.com/" target="_blank" rel="noopener">analytics.google.com</a>.</p>
   </div>`);
 
 // One card per page or post: its preview (opens the live page), title, address, when it changed, and Edit.
@@ -162,6 +164,13 @@ const html = `<!doctype html>
   .vnum.pdf { grid-column: span 2; }
   .pdfs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; }
   .vnum .s b { color: var(--white); font-weight: 600; }
+  .subfold { margin-top: 24px; border-top: 1px solid rgba(255,255,255,.14); }
+  .subfold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0 4px; font: 700 15px/1.2 var(--font-display); letter-spacing: .08em; text-transform: lowercase; color: var(--mint); }
+  .subfold > summary::-webkit-details-marker { display: none; }
+  .subfold > summary:focus-visible { outline: 3px solid var(--spark); outline-offset: 4px; }
+  .subfold .chev { color: var(--spark); }
+  .subfold[open] > summary .chev { transform: rotate(-135deg); }
+  .vfoot a { color: inherit; }
   .vcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 24px; }
   .vcols > div { min-width: 0; }
   .vcols h3 { font: 700 15px/1 var(--font-display); letter-spacing: .08em; text-transform: lowercase; color: var(--mint); margin: 0 0 10px; }
@@ -240,7 +249,7 @@ const html = `<!doctype html>
 </main>
 <script>
   // Remember which sections are open, in this browser only.
-  document.querySelectorAll("details.fold").forEach(d => {
+  document.querySelectorAll("details.fold, details.subfold").forEach(d => {
     const key = "nfh-dash-fold-" + d.id;
     try { const v = localStorage.getItem(key); if (v !== null) d.open = v === "1"; } catch (e) {}
     d.addEventListener("toggle", () => { try { localStorage.setItem(key, d.open ? "1" : "0"); } catch (e) {} });
