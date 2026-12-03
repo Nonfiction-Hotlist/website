@@ -11,7 +11,7 @@
 //   images               two or more photos become a grid of 14px frames
 //   marquee alone        a row of format chips
 //   button, not first    a call-to-action band on the green (purple on Yahoo pages)
-//   embed, news-list     the submission apps in a frame; news as cards
+//   embed, news-list     the submission apps in a frame; news and press as one filtered list
 //   anything else        headline on the left, reading text on the right
 //
 // Per-page settings (label over the headline, edition year, Yahoo theme, legal reading layout) are in
@@ -185,21 +185,22 @@ function embedSection(p) {
 </section>`;
 }
 
-// The News page: filter tabs (one per Group in the Press tab), news posts as cards with their image,
-// and the rest of the press as a list of links out. A news post that's in the Press tab takes its
-// headline, summary and groups from there; one that isn't shows under All only.
+// The News page: filter tabs (one per Group in the Press tab) over every item as one list, newest first. A news post that's in the Press tab takes its headline,
+// summary and groups from there; one that isn't shows under All only.
 function newsSection(news, press = []) {
   const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
   const fmt = d => { const [y, m, day] = d.split("-"); return `${MONTHS[+m - 1]}${day ? " " + +day + "," : ""} ${y}`; };
   const slug = g => g.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const groups = [...new Set(press.flatMap(p => p.groups))];
+  // News posts on this site join the list like any other link, with their listing image.
   const byLink = Object.fromEntries(press.filter(p => p.link.startsWith("/news/")).map(p => [p.link, p]));
-  const cards = news.map(n => ({ n, p: byLink[n.meta.path] }));
-  const items = press.filter(p => !p.link.startsWith("/news/")).sort((a, b) => b.date.localeCompare(a.date));
+  const posts = news.map(n => { const p = byLink[n.meta.path];
+    return p ? { ...p, date: n.meta.date, image: n.meta.image } : { date: n.meta.date, outlet: n.meta.title, headline: n.meta.title, link: n.meta.path, summary: n.meta.excerpt || "", groups: [], projects: [], newsletter: false, image: n.meta.image }; });
+  const items = [...posts, ...press.filter(p => !p.link.startsWith("/news/"))].sort((a, b) => b.date.localeCompare(a.date));
   const tags = p => p ? p.groups.map(slug).join(" ") : "";
   // Thumbnails saved by scripts/press-images.js; a row without one is listed without a picture.
-  const thumb = p => { const f = `/press-img/${pressId(p.link)}.jpg`;
-    return fs.existsSync(path.join(__dirname, "../../content", f)) ? `<a class="pg-press__img nfh-frame" href="${esc(p.link)}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${f}" alt="" loading="lazy" decoding="async" width="800" height="500"></a>` : ""; };
+  const thumb = p => { const f = p.image || `/press-img/${pressId(p.link)}.jpg`;
+    return fs.existsSync(path.join(__dirname, "../../content", f)) ? `<a class="pg-press__img nfh-frame${p.image ? " pg-press__img--shot" : ""}" href="${esc(p.link)}" tabindex="-1" aria-hidden="true"><img src="${f}" alt="" loading="lazy" decoding="async" width="800" height="500"></a>` : ""; };
   const tabs = groups.length ? `<div class="pg-press__tabs" role="group" aria-label="Show news about">
     <button type="button" aria-pressed="true" data-group="">All</button>${groups.map(g => `
     <button type="button" aria-pressed="false" data-group="${slug(g)}">${esc(g)}</button>`).join("")}
@@ -207,16 +208,10 @@ function newsSection(news, press = []) {
   return `<section class="pg-section pg-white pg-press">
   <div class="nfh-wrap">
   ${tabs}
-  <div class="pg-news">${cards.map(({ n, p }) => `<a class="pg-news__card" href="${esc(n.meta.path)}" data-groups="${tags(p)}">
-      <span class="nfh-frame pg-news__img">${n.meta.image ? `<img src="${esc(n.meta.image)}" alt="" loading="lazy" decoding="async">` : ""}</span>
-      <span class="nfh-label nfh-label--forest">${p ? esc(p.outlet) + " · " : ""}<time datetime="${n.meta.date}">${fmt(n.meta.date)}</time></span>
-      <h2 class="nfh-h nfh-h--card">${esc(p ? p.headline : n.meta.title)}</h2>
-      <p>${esc(p && p.summary ? p.summary : n.meta.excerpt)}</p>
-    </a>`).join("\n    ")}</div>
   ${items.length ? `<ul class="pg-press__list">${items.map(p => `
     <li data-groups="${tags(p)}">${thumb(p)}<div>
       <p class="pg-press__meta"><span class="pg-press__outlet">${esc(p.outlet)}</span> · <time datetime="${p.date}">${fmt(p.date)}</time>${p.newsletter ? ` · <span class="pg-press__tag">newsletter</span>` : ""}</p>
-      <h3><a href="${esc(p.link)}" rel="noopener">${esc(p.headline)}<span class="pg-press__out" aria-hidden="true"> ↗</span></a></h3>
+      <h3><a href="${esc(p.link)}">${esc(p.headline)}${p.link.startsWith("/") ? "" : `<span class="pg-press__out" aria-hidden="true"> ↗</span>`}</a></h3>
       ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
       ${p.projects.length ? `<p class="pg-press__projects">${p.projects.map(x => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
     </div></li>`).join("")}
@@ -227,7 +222,6 @@ function newsSection(news, press = []) {
     const show = g => {
       btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.group === g)));
       root.querySelectorAll("[data-groups]").forEach(el => { el.hidden = !!g && !el.dataset.groups.split(" ").includes(g); });
-      root.querySelector(".pg-news").hidden = !!g && !root.querySelector(".pg-news > :not([hidden])");
     };
     btns.forEach(b => b.addEventListener("click", () => { show(b.dataset.group); history.replaceState(null, "", b.dataset.group ? "#" + b.dataset.group : location.pathname); }));
     const h = location.hash.slice(1); if (h && root.querySelector('[data-group="' + CSS.escape(h) + '"]')) show(h);

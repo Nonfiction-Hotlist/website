@@ -40,8 +40,11 @@ async function shareImage(url) {
       if (!img) {
         // No share image: the article's biggest photo, or failing that a screenshot of its top.
         await page.setViewportSize({ width: 1280, height: 800 });
-        await page.goto(p.link, { waitUntil: "domcontentloaded", timeout: 30000 });
+        const res = await page.goto(p.link, { waitUntil: "domcontentloaded", timeout: 30000 });
+        // A site that blocks visits like this one (a 403, or a "checking your browser" page) gets no picture.
+        if (!res || !res.ok()) throw new Error(`the page answered ${res ? res.status() : "nothing"}`);
         await page.waitForTimeout(2500);
+        if (/just a moment|attention required|access denied|are you a robot/i.test(await page.title())) throw new Error("the site blocked the visit");
         img = await page.evaluate(() => [...document.images].filter(i => i.naturalWidth >= 400 && i.naturalHeight >= 250 && !i.closest("header, nav, footer, aside, [class*=ad-], [id*=ad-]"))
           .sort((a, b) => b.naturalWidth * b.naturalHeight - a.naturalWidth * a.naturalHeight).map(i => i.currentSrc || i.src)[0]
           // or a large picture set as a CSS background

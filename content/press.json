@@ -385,5 +385,19 @@
    "Confessions of a Jumbotron Addict"
   ],
   "newsletter": false
+ },
+ {
+  "date": "2026-10",
+  "outlet": "RogerEbert.com",
+  "headline": "CIFF 2026: A City in the Forest, Going for Home, While We Are Here",
+  "link": "https://www.rogerebert.com/festivals/ciff-2026-a-city-in-the-forest-going-for-home-while-we-are-here",
+  "summary": "Chicago International Film Festival coverage, including A City in the Forest.",
+  "groups": [
+   "2025 list projects"
+  ],
+  "projects": [
+   "A City in the Forest"
+  ],
+  "newsletter": false
  }
 ]
