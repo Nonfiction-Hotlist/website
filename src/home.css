@@ -127,6 +127,9 @@
 .nfh-stop__base { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 .nfh-dot { position: absolute; left: 0; top: 0; z-index: 1; border-radius: 50%; pointer-events: none; will-change: transform; }
 .nfh-dot.is-front { z-index: 6; }
+.nfh-dot { display: flex; align-items: center; justify-content: center; color: var(--pine-deep); }
+.nfh-dot__arrow { display: flex; opacity: 0; }
+.stories__btn--next.is-hollow { background: transparent; color: var(--white); }
 .nfh-dotted main :is(h1, h2, p, .nfh-btns, .nfh-btn, .nfh-card, .nfh-chips, .nfh-story__photo, .nfh-story__text, .stories__btn, .poster, .program__photo, .program, blockquote) { position: relative; z-index: 2; }
 .nfh-dotted .split__photo img, .nfh-dotted .nfh-year { z-index: 2; }
 /* The burst disc sits inside the momentum section, under its words, and under the black section after it. */
