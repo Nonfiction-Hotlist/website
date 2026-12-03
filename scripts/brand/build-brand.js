@@ -79,6 +79,7 @@ function buildBrand(outDir) {
   const css = [tokens, fontFaces(), fs.readFileSync(path.join(SRC, "base.css"), "utf8"), fs.readFileSync(path.join(SRC, "components.css"), "utf8")].join("\n");
   fs.writeFileSync(path.join(dest, "nfh.css"), css);
   fs.copyFileSync(path.join(SRC, "nfh.js"), path.join(dest, "nfh.js"));
+  fs.copyFileSync(path.join(SRC, "consent.js"), path.join(dest, "consent.js"));   // Google Analytics consent, both sites
   for (const d of ["fonts", "logos", "marks"]) fs.cpSync(path.join(SRC, d), path.join(dest, d), { recursive: true });
   // Icons: the nfh. disc mark in the signature green (#588257), a 32px PNG and the 180px app icon (white mark on green).
   for (const f of ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"]) fs.copyFileSync(path.join(SRC, f), path.join(dest, f));

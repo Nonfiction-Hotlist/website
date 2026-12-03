@@ -57,7 +57,7 @@ function footerHTML(site, { brand = "/brand/v1", origin = PUBLIC } = {}) {
     </div>
     <div class="nfh-footer__bottom">
       <span>${[email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : "", ...social.map(l => `<a href="${esc(l.href)}">${esc(l.label)}</a>`)].filter(Boolean).join(" &#160;·&#160; ")}</span>
-      <span>© ${new Date().getFullYear()} Nonfiction Hotlist${terms ? ` &#160;·&#160; <a href="${esc(abs(terms.href))}">Terms of use</a>` : ""}${privacy ? ` &#160;·&#160; <a href="${esc(abs(privacy.href))}">Privacy policy</a>` : ""}</span>
+      <span>© ${new Date().getFullYear()} Nonfiction Hotlist${terms ? ` &#160;·&#160; <a href="${esc(abs(terms.href))}">Terms of use</a>` : ""}${privacy ? ` &#160;·&#160; <a href="${esc(abs(privacy.href))}">Privacy policy</a>` : ""} &#160;·&#160; <button type="button" class="nfh-footer__cookies" data-cookie-settings>Cookie settings</button></span>
     </div>
   </div>
 </footer>`;
