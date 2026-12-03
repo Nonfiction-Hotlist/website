@@ -2,8 +2,9 @@
 // Hotlist lists share). Prints JSON on stdout: null without GOATCOUNTER_TOKEN, { error } if GoatCounter
 // can't be read. The dashboard runs this once per build (scripts/build-dashboard.js).
 //
-// How the paths split: the website counts as /site/..., the 2026 list as /2026/..., the 2025 list has no
-// prefix (it kept its original paths). PDF downloads are events: pdf-download (2025), pdf-download-2026.
+// How the paths split: the website counts as /site/..., each later list as /<year>/... (2026, 2027 ...),
+// and the 2025 list has no prefix (it kept its original paths). PDF downloads are events: pdf-download
+// for 2025, pdf-download-<year> after that. New years show up on their own.
 const GC = "https://nonfictionhotlist.goatcounter.com/api/v0";
 const SINCE = "2026-10-24T00:00:00Z";       // when counting started
 
@@ -18,30 +19,30 @@ async function get(p) {
     await wait(1500 * attempt);
   }
   await wait(400);
-  if (!res.ok) throw new Error(`GoatCounter ${p.split("?")[0]}: HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`GoatCounter ${p.split("?")[0]}: HTTP ${res.status} ${(await res.text()).replace(/\s+/g, " ").slice(0, 160)}`);
   return res.json();
 }
 
-// Every path's count from `start`, a page of 100 at a time.
+// Every path's count from `start` (the top 100; the website and both lists have fewer paths than that).
 async function allHits(start) {
-  const out = [], seen = [];
-  for (let page = 0; page < 8; page++) {
-    const q = `/stats/hits?limit=100&start=${encodeURIComponent(start)}${seen.length ? "&exclude_paths=" + seen.join(",") : ""}`;
-    const r = await get(q);
-    for (const h of r.hits || []) { out.push(h); seen.push(h.path_id); }
-    if (!r.more) break;
-  }
-  return out;
+  const r = await get(`/stats/hits?limit=100&start=${encodeURIComponent(start)}`);
+  return r.hits || [];
 }
 
+const FIRST = "2025";                       // the list year with no path prefix
 const site = h => h.path === "/site" || h.path.startsWith("/site/");
-const y2026 = h => h.path === "/2026" || h.path.startsWith("/2026/");
-const y2025 = h => !h.event && !site(h) && !y2026(h);
+const yearOf = h => { const m = h.path.match(/^\/(20\d\d)(\/|$)/); return m ? m[1] : FIRST; };
+const pdfYear = h => { const m = h.path.match(/^pdf-download(?:-(20\d\d))?$/); return m ? (m[1] || FIRST) : null; };
 
 function summarize(hits) {
-  const sum = f => hits.filter(h => !h.event && f(h)).reduce((n, h) => n + (h.count || 0), 0);
-  const ev = name => hits.filter(h => h.event && h.path === name).reduce((n, h) => n + (h.count || 0), 0);
-  return { site: sum(site), y2025: sum(y2025), y2026: sum(y2026), pdf2025: ev("pdf-download"), pdf2026: ev("pdf-download-2026") };
+  const out = { site: 0, years: {}, pdf: {} };
+  for (const h of hits) {
+    const c = h.count || 0;
+    if (h.event) { const y = pdfYear(h); if (y) out.pdf[y] = (out.pdf[y] || 0) + c; }
+    else if (site(h)) out.site += c;
+    else { const y = yearOf(h); out.years[y] = (out.years[y] || 0) + c; }
+  }
+  return out;
 }
 
 (async () => {
@@ -55,10 +56,11 @@ function summarize(hits) {
     console.log(JSON.stringify({
       since: SINCE, all: summarize(all), month: summarize(recent),
       sitePages: top(site, p => p.slice(5), 10),
-      listPages: top(h => y2025(h) || y2026(h), p => p, 12).map(p => ({ ...p, year: p.path.startsWith("/2026") ? "2026" : "2025" })),
-      refs: (refs.stats || []).map(r => ({ name: r.name || "(direct or unknown)", count: r.count || 0 }))
+      listPages: top(h => !site(h), p => p, 12).map(p => ({ ...p, year: yearOf(p) })),
+      refs: (refs.stats || []).map(r => ({ name: r.name || "(direct or unknown)", count: r.count || 0 })).sort((a, b) => b.count - a.count)
     }));
   } catch (e) {
     console.log(JSON.stringify({ error: e.message }));
+    if (process.env.GITHUB_ACTIONS) console.error(`::warning title=GoatCounter::${e.message}`);
   }
 })();
