@@ -27,7 +27,7 @@ const IMAGES = {
   "wwd-content": { src: `${MEDIA}/Yahoo Selects/edits-640.jpg`, widths: [600, 1000] },
   "wwd-community": { src: `${MEDIA}/Tribeca Selects/IMG_6655.jpeg`, widths: [600, 1000] },
   // Page banners (photo under the green overlay)
-  "banner-news": { src: `${MEDIA}/Tribeca Selects/IMG_6597.jpeg`, widths: [1000, 1800] },
+  "banner-news": { src: path.join(os.homedir(), "Desktop/Hotlist/Yahoo Photography/2026 Yahoo x NFH_BNV_0014.jpg"), widths: [1000, 1800, 2400] },   // the Yahoo x NFH festival at American Dream
   "banner-terms": { src: `${MEDIA}/Tribeca Selects/IMG_6631.jpeg`, widths: [1000, 1800] },
   "banner-privacy": { src: `${MEDIA}/Tribeca Selects/IMG_6609.jpeg`, widths: [1000, 1800] },
   "banner-agreement": { src: `${MEDIA}/Tribeca Selects/IMG_6623.jpeg`, widths: [1000, 1800] },

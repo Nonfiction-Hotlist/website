@@ -16,6 +16,10 @@
 .pg-hero--photo .pg-hero__in { min-height: 560px; justify-content: flex-end; }
 .pg-hero--banner .pg-hero__in { min-height: 420px; }
 .pg-hero--banner .pg-hero__label { color: var(--mint); }
+.pg-hero--short { --overlay: linear-gradient(90deg, color-mix(in srgb, var(--pine-deep) 92%, transparent) 0%, color-mix(in srgb, var(--pine-deep) 60%, transparent) 45%, color-mix(in srgb, var(--pine-deep) 30%, transparent) 100%); }
+.pg-hero--short .nfh-ground-photo__media { object-position: center 40%; }
+.pg-hero.pg-hero--short .pg-hero__in { min-height: 0; padding-block: 36px; justify-content: center; }
+.pg-hero--short .pg-hero__h { --fs: clamp(40px, 5vw, 72px); }
 .pg-hero--photo .pg-hero__label { color: var(--mint); }
 .pg-hero__year { right: -2vw; top: -4vw; } /* up top, as on the list covers */
 
@@ -315,3 +319,4 @@ a.yf-cat:hover { color: var(--black); box-shadow: inset 0 0 0 2px var(--black); 
   .aca-drift { overflow-x: auto; }
   .aca-stats div, .aca-hosted li, .aca-place__photo img, .aca-apply { transition: none; }
 }
+.pg-section.pg-press { padding-top: clamp(32px, 4vw, 48px); }

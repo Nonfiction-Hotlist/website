@@ -29,7 +29,7 @@ const PAGES = {
   "/the-2026-hotlist/": { year: "2026" },
   "/submit2026/": { year: "2026", title: "submit to the 2026 hotlist" },
   "/contributors/": {},
-  "/news/": { photo: "banner-news" },
+  "/news/": { photo: "banner-news", short: true },
   "/yahoo/": { theme: "yahoo", films: true },
   "/yahooxnfh1/": { theme: "yahoo" },
   "/yahooxnfh/submit/": { theme: "yahoo" },
@@ -115,8 +115,8 @@ function hero(p, meta, cfg, used) {
   <div class="nfh-wrap pg-hero__in">${body}</div>
 </section>`;
   }
-  // A banner photo set for the page (News, legal pages) under the green overlay.
-  if (cfg.photo) return photoBanner(cfg.photo, body);
+  // A banner photo set for the page (News, legal pages) under the green overlay. News gets a short one.
+  if (cfg.photo) return photoBanner(cfg.photo, body, cfg.short ? " pg-hero--short" : "");
   return `<section class="pg-hero nfh-ground-black nfh-dark${cfg.year ? " edition" : ""}">
   ${cfg.year ? `<div class="nfh-year pg-hero__year" aria-hidden="true">${esc(cfg.year)}</div>` : ""}
   <div class="nfh-wrap pg-hero__in">${body}</div>
