@@ -2,7 +2,7 @@ name: Publish
 
 # Builds the website from content/, checks it (every link, every old Squarespace address, each page
 # in a browser) and publishes it with GitHub Pages. Runs on every push to main, every 15 minutes (to pick
-# up edits made in the Drive kit) and on demand. A scheduled run with no Drive changes stops early.
+# up edits made in the Drive kit), every morning (to refresh the dashboard's visitor numbers) and on demand. A scheduled run with no Drive changes stops early.
 
 on:
   push:
@@ -10,6 +10,8 @@ on:
   schedule:
     # Every 15 minutes, off the quarter hours GitHub is busiest at (runs there are often delayed or dropped).
     - cron: "7,22,37,52 * * * *"
+    # Every morning (about 6:41 am New York time): a full publish, so the dashboard's visitor numbers refresh.
+    - cron: "41 10 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -79,7 +81,9 @@ jobs:
       - name: Decide whether to publish
         id: decide
         run: |
-          if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "sync" ]; } && [[ "${{ steps.pull.outputs.changed }}${{ steps.pull2.outputs.changed }}" != *true* ]] && [[ "${{ steps.pull.outputs.problems_changed }}${{ steps.pull2.outputs.problems_changed }}" != *true* ]]; then
+          if [ "${{ github.event.schedule }}" = "41 10 * * *" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"; echo "Daily refresh of the dashboard's visitor numbers."
+          elif { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "sync" ]; } && [[ "${{ steps.pull.outputs.changed }}${{ steps.pull2.outputs.changed }}" != *true* ]] && [[ "${{ steps.pull.outputs.problems_changed }}${{ steps.pull2.outputs.problems_changed }}" != *true* ]]; then
             echo "publish=false" >> "$GITHUB_OUTPUT"; echo "No changes in Drive."
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
@@ -91,6 +95,7 @@ jobs:
         if: steps.decide.outputs.publish == 'true'
         env:
           DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: npm run release
 
       - name: Commit changes from Drive

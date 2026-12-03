@@ -34,6 +34,24 @@ const lastDrive = (log.find(l => l.s.startsWith("Update from Google Drive")) || 
 const videos = fs.existsSync(path.join(C, "video")) ? fs.readdirSync(path.join(C, "video")).filter(f => f.endsWith("-1080.mp4")).length : 0;
 const pageProblems = title => problems.filter(p => p.includes(`"${title}"`));
 
+// Visitor numbers from GoatCounter (scripts/lib/gc-stats.js); null without GOATCOUNTER_TOKEN.
+const st = (() => { try { return JSON.parse(execFileSync("node", [path.join(__dirname, "lib", "gc-stats.js")], { encoding: "utf8", env: process.env })); } catch (e) { return { error: e.message }; } })();
+const n = v => Number(v || 0).toLocaleString("en-US");
+const statsHTML = !st ? "" : st.error ? `<h2>Visitors</h2><p class="issue">GoatCounter couldn't be read this time (${esc(st.error)}). The numbers come back on the next build.</p>` : `
+  <h2>Visitors <small>from GoatCounter, the website and both lists; no cookies, no personal data</small></h2>
+  <section class="tiles">
+    <div class="tile hero"><div class="k">Website</div><div class="v">${n(st.all.site)}</div><div class="s">${n(st.month.site)} in the last 30 days</div></div>
+    <div class="tile"><div class="k">2025 list</div><div class="v">${n(st.all.y2025)}</div><div class="s">${n(st.month.y2025)} in the last 30 days</div></div>
+    <div class="tile"><div class="k">2026 list</div><div class="v">${n(st.all.y2026)}</div><div class="s">${n(st.month.y2026)} in the last 30 days</div></div>
+    <div class="tile"><div class="k">PDF downloads</div><div class="v">${n(st.all.pdf2025 + st.all.pdf2026)}</div><div class="s">2025: ${n(st.all.pdf2025)} · 2026: ${n(st.all.pdf2026)}. ${n(st.month.pdf2025 + st.month.pdf2026)} in the last 30 days</div></div>
+  </section>
+  <div class="statcols">
+    <div><h3 class="sub">Website pages</h3><div class="table"><table class="slim"><tr><th>page</th><th class="num">views</th></tr>${st.sitePages.map(p => `<tr><td><code>${esc(p.path)}</code></td><td class="num">${n(p.count)}</td></tr>`).join("") || `<tr><td colspan="2" class="none">None yet.</td></tr>`}</table></div></div>
+    <div><h3 class="sub">List pages</h3><div class="table"><table class="slim"><tr><th>page</th><th class="num">views</th></tr>${st.listPages.map(p => `<tr><td>${esc(p.title || p.path)} <span class="when">${p.year}</span></td><td class="num">${n(p.count)}</td></tr>`).join("") || `<tr><td colspan="2" class="none">None yet.</td></tr>`}</table></div></div>
+    <div><h3 class="sub">Where visitors came from <span class="when">30 days</span></h3><div class="table"><table class="slim"><tr><th>source</th><th class="num">visits</th></tr>${st.refs.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${n(r.count)}</td></tr>`).join("") || `<tr><td colspan="2" class="none">None yet.</td></tr>`}</table></div></div>
+  </div>
+  <p class="none" style="font-size:13px">Totals since ${new Date(st.since).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}. Updated ${new Date().toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} New York time.</p>`;
+
 const link = (href, label, cls = "") => href ? `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>` : `<span class="none">–</span>`;
 const quick = [
   ["Pages tab", sheet(drive.site && drive.site.tabs.Pages)], ["News tab", sheet(drive.site && drive.site.tabs.News)],
@@ -146,6 +164,13 @@ const html = `<!doctype html>
   .changes li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .changes li:last-child { border-bottom: 0; }
   .changes time { font: 700 14px/22px var(--font-display); letter-spacing: .06em; text-transform: lowercase; color: var(--forest); white-space: nowrap; min-width: 110px; }
+  .statcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 12px; }
+  .statcols > div { min-width: 0; }
+  h3.sub { font: 700 18px/1.1 var(--font-display); text-transform: lowercase; color: var(--forest); margin: 0 0 8px; }
+  table.slim { min-width: 0; }
+  table.slim td, table.slim th { padding: 8px 10px; }
+  .num { text-align: right; white-space: nowrap; }
+  @media (max-width: 960px) { .statcols { grid-template-columns: minmax(0, 1fr); } }
   footer { color: var(--muted); font-size: 13px; padding: 40px 0 56px; }
   @media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { code { word-break: break-all; } .tile .v.small { font-size: 17px; word-break: break-word; } .tile .v { font-size: 34px; } }
@@ -171,6 +196,8 @@ const html = `<!doctype html>
   </section>
   ${quick.length ? `<nav class="quick" aria-label="Site sheet and folders"><span class="lbl">Edit</span>${quick.map(([l, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</nav>` : ""}
 
+  ${statsHTML}
+
   ${problems.length ? `<h2>Edits skipped <small>the site kept the previous text; fix these in Drive</small></h2><ul class="changes">${problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
 
   <h2>Pages <small>add a page with a new row in the Pages tab</small></h2>
@@ -191,7 +218,7 @@ const html = `<!doctype html>
 <main class="wrap">
   <h2>Recent changes</h2>
   <ul class="changes">${log.map(l => `<li><time>${ago(l.d)}</time><span>${esc(l.s)}</span></li>`).join("") || "<li>None yet.</li>"}</ul>
-  <footer>Built ${new Date().toUTCString()}. Rebuilt every time the site publishes.</footer>
+  <footer>Built ${new Date().toUTCString()}. Rebuilt every time the site publishes, and every morning for the visitor numbers.</footer>
 </main>
 </body>
 </html>
