@@ -104,7 +104,9 @@
 .pg-news__card:hover img { transform: scale(1.02); }
 .pg-press [hidden] { display: none !important; }
 .pg-press__tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 40px; }
-.pg-press__tabs button { min-height: 44px; padding: 0 18px; border: 1px solid var(--forest); border-radius: 999px; background: var(--white); color: var(--forest); font: inherit; font-size: 15px; cursor: pointer; }
+.pg-press__tabs button { min-height: 44px; padding: 0 20px; border: 1px solid var(--forest); border-radius: 999px; background: var(--white); color: var(--forest); font: inherit; font-size: 15px; cursor: pointer; }
+.pg-press__sort { display: inline-flex; margin-left: auto; border: 1px solid var(--forest); border-radius: 999px; overflow: hidden; }
+.pg-press__tabs .pg-press__sort button { border: 0; border-radius: 0; min-height: 42px; }
 .pg-press__tabs button:hover { background: var(--mint); }
 .pg-press__tabs button[aria-pressed="true"] { background: var(--forest); color: var(--white); }
 .pg-press__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }

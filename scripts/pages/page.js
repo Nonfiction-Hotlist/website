@@ -206,12 +206,15 @@ function newsSection(news, press = []) {
   const tabs = groups.length ? `<div class="pg-press__tabs" role="group" aria-label="Show news about">
     <button type="button" aria-pressed="true" data-group="">All</button>${groups.map(g => `
     <button type="button" aria-pressed="false" data-group="${slug(g)}">${esc(g)}</button>`).join("")}
+    <span class="pg-press__sort" role="group" aria-label="Sort">
+      <button type="button" aria-pressed="true" data-sort="new">Newest</button><button type="button" aria-pressed="false" data-sort="old">Oldest</button>
+    </span>
   </div>` : "";
   return `<section class="pg-section pg-white pg-press">
   <div class="nfh-wrap">
   ${tabs}
   ${items.length ? `<ul class="pg-press__list">${items.map(p => `
-    <li data-groups="${tags(p)}">${thumb(p)}<div>
+    <li data-groups="${tags(p)}" data-date="${p.date}">${thumb(p)}<div>
       <p class="pg-press__meta"><span class="pg-press__outlet">${esc(p.outlet)}</span> · <time datetime="${p.date}">${fmt(p.date)}</time>${p.newsletter ? ` · <span class="pg-press__tag">newsletter</span>` : ""}</p>
       <h3><a href="${esc(p.link)}">${esc(p.headline)}${p.link.startsWith("/") ? "" : `<span class="pg-press__out" aria-hidden="true"> ↗</span>`}</a></h3>
       ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
@@ -220,7 +223,13 @@ function newsSection(news, press = []) {
   </ul>` : ""}
   </div>
   ${tabs ? `<script>(() => {
-    const root = document.currentScript.closest(".pg-press"), btns = root.querySelectorAll(".pg-press__tabs button");
+    const root = document.currentScript.closest(".pg-press"), btns = root.querySelectorAll(".pg-press__tabs [data-group]");
+    const list = root.querySelector(".pg-press__list"), sorts = root.querySelectorAll("[data-sort]");
+    sorts.forEach(b => b.addEventListener("click", () => {
+      sorts.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      const dir = b.dataset.sort === "old" ? 1 : -1;
+      [...list.children].sort((x, y) => dir * x.dataset.date.localeCompare(y.dataset.date)).forEach(li => list.append(li));
+    }));
     const show = g => {
       btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.group === g)));
       root.querySelectorAll("[data-groups]").forEach(el => { el.hidden = !!g && !el.dataset.groups.split(" ").includes(g); });
