@@ -229,7 +229,7 @@ const html = `<!doctype html>
 <header><div class="wrap">
   <div class="mark">website<small>team dashboard</small></div>
   <nav class="hlinks">
-    <a class="pill" href="https://list.nonfictionhotlist.com/dashboard/" target="_blank" rel="noopener">Hotlist dashboards</a>
+    <a class="pill" href="https://list.nonfictionhotlist.com/dashboard/" target="_blank" rel="noopener">List Dashboard</a>
     ${drive.folders ? `<a class="pill" href="${esc(folder(drive.folders.root))}" target="_blank" rel="noopener">Drive folder</a>` : ""}
     <a class="pill solid" href="${PREVIEW}/" target="_blank" rel="noopener">Open site</a>
   </nav>
