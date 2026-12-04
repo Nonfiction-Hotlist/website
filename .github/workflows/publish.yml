@@ -47,6 +47,7 @@ jobs:
   build:
     needs: test
     if: always() && (needs.test.result == 'success' || needs.test.result == 'skipped')
+    timeout-minutes: 25      # a stuck run ends itself, so the next one can publish
     runs-on: ubuntu-24.04
     outputs:
       drive_failed: ${{ steps.pull.outcome == 'failure' }}
@@ -89,8 +90,13 @@ jobs:
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - if: steps.decide.outputs.publish == 'true'
-        run: npx playwright install --with-deps chromium
+      # The build machine already has Google Chrome, so use it (installing Playwright's own browser once hung
+      # a run for 45 minutes). Only if it's missing is Playwright's installed, with a time limit.
+      - name: Browser
+        if: steps.decide.outputs.publish == 'true'
+        timeout-minutes: 8
+        run: |
+          if [ -x /usr/bin/google-chrome ]; then echo "CHROMIUM_PATH=/usr/bin/google-chrome" >> "$GITHUB_ENV"; else npx playwright install --with-deps chromium; fi
       # A thumbnail for each new row in the Press tab (content/press-img/); one that can't be fetched is skipped.
       - name: Press thumbnails
         if: steps.decide.outputs.publish == 'true'
