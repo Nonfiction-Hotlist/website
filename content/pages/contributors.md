@@ -117,4 +117,6 @@ source: "https://nonfictionhotlist.com/contributors"
 [Richard Drew](https://www.linkedin.com/in/savannahmedia/)
 
 [Sofia Pate](https://www.linkedin.com/in/sofia-pate/)
+
+[Erica Sashin](https://www.linkedin.com/in/erica-sashin-47a57b11)
 :::
