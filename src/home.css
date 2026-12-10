@@ -8,7 +8,8 @@
 .hero h1 { position: relative; color: var(--white); }
 .hero__row { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
 .hero__line { max-width: 560px; font-size: clamp(20px, 2vw, 26px); line-height: 1.35; }
-@media (max-width: 760px) { .hero__frame { min-height: max(560px, calc(100svh - 112px)); gap: 28px; } }
+/* On phones the badges sit in the top corner, so the frame keeps that band clear and the title always starts below them. */
+@media (max-width: 760px) { .hero__frame { min-height: max(560px, calc(100svh - 112px)); gap: 28px; padding-top: 216px; } }
 
 /* 3 we make momentum */
 .momentum__in { padding-block: clamp(64px, 8vw, 120px); display: flex; gap: clamp(32px, 6vw, 96px); flex-wrap: wrap; align-items: flex-end; }
