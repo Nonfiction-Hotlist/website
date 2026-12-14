@@ -25,3 +25,15 @@ nonfictionhotlist.com, the Nonfiction Hotlist website. GitHub: Nonfiction-Hotlis
 ## Publishing
 - .github/workflows/publish.yml runs on push, every 15 minutes for Drive edits, and every morning. Usually live 2 to 3 minutes after a push (list site: 15 to 25).
 - It uses the build machine's Chrome (CHROMIUM_PATH) and has a 25-minute limit. If a run hangs, `gh run cancel`, or the force-cancel API if that doesn't take, after asking.
+
+## Status and open items (handoff, 2026-12-14)
+Both sites are live and run on their own: Drive edits publish through the workflows, no Claude session needs to be open. Recent work, all pushed:
+- List site: project addresses follow title changes and old addresses forward (`setAddress` in the kit for a custom one; Robeson is `#paul-leroy-robeson`). Masonry gallery in file-name order with a lightbox (arrows, keys, swipe, counter). Tighter gap under project titles. Heroes keep their shape down to 21:9. Welcome grid shows every project, shuffled.
+- List publishing: a sync can no longer swallow a push (`published.txt` on gh-pages). Both repos' workflows use the runner's Chrome with time limits.
+- Website: News is its own page (Press tab), dashboard button reads "List Dashboard", cookie consent with Google Analytics, contributors list in the Contributors Doc (Erica Sashin added last).
+
+Open, for Matthew to do in Drive (the list sync flags these on every run):
+- 2026 Running order: rename "Untitled Paul Robeson" to "Art is a Weapon: Paul Leroy Robeson" and "Who Goes Fascist" to "Who Goes Fascist?". Until then both sit at the end of the list.
+- Love & Justice Copysheet, Links row 2 has no link.
+
+Open, larger and not started: Squarespace contacts export and cancelling the plan (keep the domain); SPF/DKIM/DMARC for email; a website editor (options offered: edit buttons linking to Docs, a homepage editor, click-to-edit).
