@@ -11,7 +11,7 @@ const { analyticsHTML } = require("../lib/analytics");
 const { read } = require("./home-copy");
 
 const C = path.join(__dirname, "../../content");
-const LIST_2025 = "https://list.nonfictionhotlist.com/2025/";
+const LIST_2025 = "https://list.nonfictionhotlist.com/1st/";
 
 // The words come from the "Home Page" Doc (content/pages/index.md); see home-copy.js.
 // The sync only saves versions that pass its checks, so problems here mean a hand edit to index.md.
@@ -68,7 +68,7 @@ function hero(site) {
   </video>
   <div class="hero__frame">
     ${badge(h["rotating badge"])}
-    ${badge(["the 1st hotlist", "1st List"], { href: "https://list.nonfictionhotlist.com/2025/", id: "ringpath-2025", fill: "#ffffff", cls: "nfh-badge--2025", spin: 90, reps: 2, ringPx: 21 })}
+    ${badge(["the 1st hotlist", "1st List"], { href: "https://list.nonfictionhotlist.com/1st/", id: "ringpath-2025", fill: "#ffffff", cls: "nfh-badge--2025", spin: 90, reps: 2, ringPx: 21 })}
     ${insta ? instaBadge(insta.href.replace(/\?.*$/, "")) : ""}
     <h1 class="nfh-h nfh-h--hero">${twoLines(h.headline)}</h1>
     <div class="hero__row">

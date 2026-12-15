@@ -60,7 +60,7 @@ const KIT = {
    ],
    [
     "1st Hotlist",
-    "https://list.nonfictionhotlist.com/2025/",
+    "https://list.nonfictionhotlist.com/1st/",
     "The Hotlist"
    ],
    [
