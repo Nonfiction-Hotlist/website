@@ -1,5 +1,5 @@
 ---
-title: "Submit 2026"
+title: "Submit to the 2nd Hotlist"
 path: "/submit2026/"
 source: "https://nonfictionhotlist.com/submit2026"
 ---

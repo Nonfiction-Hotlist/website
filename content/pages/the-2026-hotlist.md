@@ -1,5 +1,5 @@
 ---
-title: "2026 Hotlist"
+title: "2nd Hotlist"
 path: "/the-2026-hotlist/"
 source: "https://nonfictionhotlist.com/the-2026-hotlist"
 ---
@@ -10,11 +10,11 @@ source: "https://nonfictionhotlist.com/the-2026-hotlist"
 - List Coming Soon
 :::
 
-# The 2026 Hotlist is Almost Here.
+# The 2nd Hotlist is Almost Here.
 
 Submissions are closed. Thank you to everyone who sent us a project.
 
-The 2026 Hotlist is a curated slate of standout nonfiction works in progress, spanning documentary features, shorts, series, podcasts, and reality.
+The 2nd Hotlist is a curated slate of standout nonfiction works in progress, spanning documentary features, shorts, series, podcasts, and reality.
 
 We connect creators with audiences, industry opportunities, and partners who can move a project forward.
 
@@ -43,7 +43,7 @@ The list goes to our newsletter first. Sign up to see it the day it's released.
 ![](/media/nfh_events9.jpeg)
 :::
 ::: section the-2026-hotlist
-# The 2026 Hotlist
+# The 2nd Hotlist
 ::: faq
 ### What is the Nonfiction Hotlist?
 
@@ -55,7 +55,7 @@ Nothing. Submission is free, and it stays free through every stage of the proces
 
 ### Can I still submit?
 
-Not for 2026. Submissions closed on September 25th, 2026. Join the mailing list to hear when the next open call begins.
+Not for the 2nd Hotlist. Submissions closed on September 25th, 2026. Join the mailing list to hear when the next open call begins.
 
 ### Can I submit multiple projects?
 
@@ -78,7 +78,7 @@ Title, logline, and any supporting materials you're comfortable sharing: pitch d
 
 ### Does my project need to be finished before I submit?
 
-No. The 2026 Hotlist is built for works in progress. Anything from a rough cut on down is welcome: treatment, early footage, assembly, wherever you are. This isn't about who has the most polished cut; it's about the strength of the story and the commitment and care of the team behind it.
+No. The 2nd Hotlist is built for works in progress. Anything from a rough cut on down is welcome: treatment, early footage, assembly, wherever you are. This isn't about who has the most polished cut; it's about the strength of the story and the commitment and care of the team behind it.
 
 ### Who sees my submission, and is it confidential?
 
@@ -101,7 +101,7 @@ They recuse themselves from scoring it. Every reviewer agrees to a conflict-of-i
 ::: faq
 ### How big is the list, and how does it break down by format?
 
-The 2026 Hotlist is one list of 23 projects, mixing formats within: documentary feature, documentary short, podcast, series, and reality. There's no fixed number of slots per format. We're building the strongest possible slate, wherever it comes from.
+The 2nd Hotlist is one list of 23 projects, mixing formats within: documentary feature, documentary short, podcast, series, and reality. There's no fixed number of slots per format. We're building the strongest possible slate, wherever it comes from.
 
 ### Can I submit a project that crosses formats?
 
@@ -138,13 +138,13 @@ Almost none. Beyond reviewing and approving your listing, there's no required co
 
 We'll announce it to the mailing list first.
 
-### When will the 2026 Hotlist be released?
+### When will the 2nd Hotlist be released?
 
 Soon. Newsletter subscribers will see it first.
 
 ### Where will the list be released?
 
-The Nonfiction Hotlist is distributed as a published list to our industry newsletter and made available to the wider media community. It will live in our instagram link in bio. If you haven’t seen the [2025 Nonfiction Hotlist](/the-2025-hotlist/), take a look. [Join the mailing list here to receive it.](/#subscribe)
+The Nonfiction Hotlist is distributed as a published list to our industry newsletter and made available to the wider media community. It will live in our instagram link in bio. If you haven’t seen the [1st Nonfiction Hotlist](/the-2025-hotlist/), take a look. [Join the mailing list here to receive it.](/#subscribe)
 
 ### How can I support the Nonfiction Hotlist?
 
@@ -154,7 +154,7 @@ If you're interested in supporting the Nonfiction Hotlist, we'd love to hear fro
 ::: section submissions
 ## Get the list first
 
-Submissions for 2026 are closed. The list goes to our newsletter before anywhere else, along with news of the next open call.
+Submissions for the 2nd Hotlist are closed. The list goes to our newsletter before anywhere else, along with news of the next open call.
 
 [Get Notified](/#subscribe){.button}
 :::

@@ -18,7 +18,7 @@ Headlines on the site are shown in lowercase. The menu and footer are shared wit
 
 **Buttons:** see the hotlist · partner with us
 
-**Rotating badge:** the 2026 hotlist · check it out
+**Rotating badge:** the 2nd hotlist · check it out
 
 # We make momentum
 
@@ -30,13 +30,13 @@ Headlines on the site are shown in lowercase. The menu and footer are shared wit
 
 # The 2026 Hotlist
 
-**Headline:** the 2026 hotlist is here.
+**Headline:** the 2nd hotlist is here.
 
 **First line:** Our second list of works in progress, chosen from this year's open call.
 
 **Second line:** Every project on it gets a showcase page, a feature in our newsletter and introductions to the people who can help it most.
 
-**Buttons:** get notified · see the 2025 list
+**Buttons:** get notified · see the 1st list
 
 # About
 
@@ -132,7 +132,7 @@ The storyteller quotes aren't edited in this Doc. To change one, ask Matthew, an
 
 # The 2025 list
 
-**Headline:** the 2025 list
+**Headline:** the 1st hotlist
 
 **Line:** 23 projects in our first year. See where they are now.
 
