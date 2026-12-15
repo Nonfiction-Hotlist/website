@@ -54,12 +54,12 @@ const KIT = {
     ""
    ],
    [
-    "2026",
+    "2nd Hotlist",
     "/the-2026-hotlist/",
     "The Hotlist"
    ],
    [
-    "2025",
+    "1st Hotlist",
     "https://list.nonfictionhotlist.com/2025/",
     "The Hotlist"
    ],
@@ -129,7 +129,7 @@ const KIT = {
    "2026-04-22",
    "IndieWire",
    "Your Documentary Is Not Enough. The Nonfiction Hot List Has a Plan.",
-   "/news/indiewire/",
+   "https://www.indiewire.com/news/analysis/nonfiction-hot-list-adam-neuhaus-documentary-1235190113/",
    "Adam Neuhaus on building an audience and a business long before a premiere. By Dana Harris-Bridson.",
    "About the Hotlist",
    "",
@@ -149,7 +149,7 @@ const KIT = {
    "2025-03-10",
    "Realscreen",
    "Team behind inaugural Nonfiction Hotlist unveils projects",
-   "/news/realscreen/",
+   "https://realscreen.com/2025/03/10/team-behind-inaugural-nonfiction-hotlist-unveils-projects/",
    "The announcement of the first Hotlist and its projects.",
    "About the Hotlist",
    "",
@@ -159,8 +159,8 @@ const KIT = {
    "2025-04-01",
    "Pure Nonfiction",
    "What's Behind The Nonfiction Hotlist?",
-   "/news/pure-nonfiction/",
-   "Adam Neuhaus, Isis Masoud and Carol Paik on how the first list came together, with the full 2025 list.",
+   "https://purenonfiction.substack.com/p/whats-behind-the-nonfiction-hotlist",
+   "Adam Neuhaus, Isis Masoud and Carol Paik on how the first list came together, with the full 1st Hotlist.",
    "About the Hotlist",
    "",
    "yes"
@@ -181,7 +181,7 @@ const KIT = {
    "Yahoo and The Nonfiction Hotlist Reveal Documentary Short Film Selections",
    "https://www.yahooinc.com/press/yahoo-and-the-nonfiction-hotlist-reveal-documentary-short-film-selections",
    "Yahoo's release naming the 20 selected films and the free festival at American Dream.",
-   "Yahoo x NFH",
+   "Partnerships",
    "",
    ""
   ],
@@ -191,7 +191,7 @@ const KIT = {
    "Less than 1 hour from NYC: The second-largest mall in the U.S. is hosting a completely free two-day film festival featuring 20 global documentaries and live music",
    "https://secretnyc.co/free-documentary-film-festival-american-dream/",
    "A preview of the free Yahoo x Nonfiction Hotlist festival at American Dream, August 22 and 23.",
-   "Yahoo x NFH",
+   "Partnerships",
    "",
    ""
   ],
@@ -201,7 +201,7 @@ const KIT = {
    "Yahoo, Nonfiction Hotlist pair for shortform doc initiative",
    "https://www.c21media.net/department/fundamentals/yahoo-nonfiction-hotlist-pair-for-shortform-doc-initiative/",
    "Adam Neuhaus on the partnership with Yahoo.",
-   "Yahoo x NFH",
+   "Partnerships",
    "",
    ""
   ],
@@ -211,7 +211,7 @@ const KIT = {
    "Yahoo and The Nonfiction Hotlist Join Forces to Spotlight Documentary Talent",
    "https://nofilmschool.com/yahoo-and-nonfiction-hotlist-join",
    "What filmmakers needed to know about the open call.",
-   "Yahoo x NFH",
+   "Partnerships",
    "",
    ""
   ],
@@ -219,9 +219,9 @@ const KIT = {
    "2026-01-13",
    "Deadline",
    "Yahoo And The Nonfiction Hotlist Team Up For Distribution Of Documentary Shorts: Filmmakers To Receive Compensation, Worldwide Exposure",
-   "/news/deadline/",
+   "https://deadline.com/2026/01/yahoo-nonfiction-hotlist-documentary-distribution-announcement-1236681501/",
    "The partnership announced: 20 short docs, paid for and distributed by Yahoo.",
-   "Yahoo x NFH",
+   "Partnerships",
    "",
    ""
   ],
@@ -229,9 +229,9 @@ const KIT = {
    "2026-01-13",
    "Yahoo Inc",
    "Yahoo Media Group and The Nonfiction Hotlist Partner to Expand Reach and Recognition for Documentary Short Films",
-   "/news/yahoo-inc/",
+   "https://www.yahooinc.com/press/yahoo-media-group-and-the-nonfiction-hotlist-partner-to-expand-reach-and-recognition-for-documentary-short-films",
    "Yahoo's announcement of the partnership and the open call.",
-   "Yahoo x NFH",
+   "Partnerships",
    "",
    ""
   ],
@@ -241,7 +241,7 @@ const KIT = {
    "When We All Get to Heaven",
    "https://peabodyawards.com/award-profile/when-we-all-get-to-heaven/",
    "The podcast's Peabody Award winner page.",
-   "2025 list projects",
+   "List projects",
    "When We All Get to Heaven",
    ""
   ],
@@ -251,7 +251,7 @@ const KIT = {
    "When We All Get to Heaven Receives 2026 Peabody Awards Recognition",
    "https://calhum.org/when-we-all-get-to-heaven-receives-2026-peabody-awards-recognition/",
    "One of the podcast's funders on its Peabody win.",
-   "2025 list projects",
+   "List projects",
    "When We All Get to Heaven",
    ""
   ],
@@ -261,7 +261,7 @@ const KIT = {
    "‘Manhood’ Review: Daniel Lombroso Sensitively Navigates Insecurities of American Masculinity While Breaking Its Taboos",
    "https://variety.com/2026/film/reviews/manhood-review-documentary-penile-enhancement-1236685119/",
    "Tomris Laffly reviews the film at SXSW. It was on the 2025 list as You'll Be Happier.",
-   "2025 list projects",
+   "List projects",
    "Manhood",
    ""
   ],
@@ -271,7 +271,7 @@ const KIT = {
    "‘Manhood’ Review: Documentary Takes a Graphic, Compassionate Look at the Wild World of Penile Enhancement",
    "https://www.hollywoodreporter.com/movies/movie-reviews/manhood-review-documentary-penile-enhancement-1236531017/",
    "Daniel Fienberg reviews the film at SXSW.",
-   "2025 list projects",
+   "List projects",
    "Manhood",
    ""
   ],
@@ -281,7 +281,7 @@ const KIT = {
    "‘Manhood’ Review: A Sensitive Look At The Nuances Of Male Enhancement [SXSW]",
    "https://theplaylist.net/manhood-review-a-sensitive-look-at-the-nuances-of-male-enhancement-sxsw-20260314/",
    "A review from SXSW.",
-   "2025 list projects",
+   "List projects",
    "Manhood",
    ""
   ],
@@ -290,8 +290,8 @@ const KIT = {
    "MovieMaker",
    "Manhood Documentary Looks at the Rise of the Penis Enlargement Industry",
    "https://www.moviemaker.com/manhood-documentary/",
-   "Daniel Lombroso on getting men to talk on camera.",
-   "2025 list projects",
+   "Tomris Laffly reviews the film at SXSW. It was on the 1st Hotlist as You'll Be Happier.",
+   "List projects",
    "Manhood",
    ""
   ],
@@ -301,7 +301,7 @@ const KIT = {
    "A Guide to SXSW 2026, From Penis Enlargements to Pagan Mall Employees",
    "https://filmmakermagazine.com/133394-curtain-raiser-sxsw-2026/",
    "A SXSW preview that opens with the film.",
-   "2025 list projects",
+   "List projects",
    "Manhood",
    ""
   ],
@@ -311,7 +311,7 @@ const KIT = {
    "Manhood review: Penis-enlargement doc shows (and grows) our understanding of male insecurity",
    "https://www.rogerebert.com/reviews/manhood-penis-enlargement-documentary-film-review-2026",
    "A review on the film's release.",
-   "2025 list projects",
+   "List projects",
    "Manhood",
    ""
   ],
@@ -321,7 +321,7 @@ const KIT = {
    "‘A City in the Forest’ documentary reveals joy, risks during ‘Stop Cop City’ movement",
    "https://www.wabe.org/a-city-in-the-forest-documentary-reveals-joy-risks-during-stop-cop-city-movement/",
    "Atlanta's NPR station talks with the directors before the hometown premiere at the Plaza Theatre.",
-   "2025 list projects",
+   "List projects",
    "A City in the Forest",
    ""
   ],
@@ -331,7 +331,7 @@ const KIT = {
    "The Joshua Ray Walker Documentary 'Thank You for Listening' Is Now Streaming on Yahoo",
    "https://www.texasmonthly.com/press-room/joshua-ray-walker-documentary-streaming-on-yahoo/",
    "The film arrives on Yahoo.",
-   "2025 list projects, Yahoo selections",
+   "List projects, Short films",
    "Thank You for Listening",
    ""
   ],
@@ -341,7 +341,7 @@ const KIT = {
    "Joshua Ray Walker refuses to be counted out, and 'Ain't Dead Yet' proves it",
    "https://www.dallasobserver.com/music/joshua-ray-walker-refuses-to-be-counted-out-and-aint-dead-yet-proves-it-40691673/",
    "A feature on Joshua Ray Walker's new album that also discusses the film.",
-   "2025 list projects",
+   "List projects",
    "Thank You for Listening",
    ""
   ],
@@ -351,7 +351,7 @@ const KIT = {
    "The Grandfather Puzzle Pieces Together a Family History One Man Wouldn't Talk About",
    "https://www.goodnewsnetwork.org/the-grandfather-puzzle-pieces-together-a-family-history-one-man-wouldnt-talk-about/",
    "The film and a conversation with director Ora DeKornfeld.",
-   "Yahoo selections",
+   "Short films",
    "The Grandfather Puzzle",
    ""
   ],
@@ -361,7 +361,7 @@ const KIT = {
    "Monday Motivation: Celebrating Short Docs",
    "https://purenonfiction.substack.com/p/monday-motivation-celebrating-short",
    "Switchboard's short docs for this awards season, including The Grandfather Puzzle and Panther Pat.",
-   "Yahoo selections",
+   "Short films",
    "The Grandfather Puzzle, Panther Pat",
    "yes"
   ],
@@ -371,7 +371,7 @@ const KIT = {
    "‘American Doctor,’ ‘NAZA,’ ‘Musk,’ Elizabeth Holmes Doc And More Make DOC NYC’s Prestigious Short List",
    "https://deadline.com/2026/10/doc-nyc-2026-short-lists-announcement-1237156501/",
    "The Grandfather Puzzle is on DOC NYC's Short List: Shorts.",
-   "Yahoo selections",
+   "Short films",
    "The Grandfather Puzzle",
    ""
   ],
@@ -381,7 +381,7 @@ const KIT = {
    "2026 Short Lists, Winner's Circle & Selects Encore",
    "https://www.docnyc.net/news/2026-short-lists-winners-circle-selects-encore/",
    "DOC NYC's own announcement of its Short Lists.",
-   "Yahoo selections",
+   "Short films",
    "The Grandfather Puzzle",
    ""
   ],
@@ -391,7 +391,7 @@ const KIT = {
    "Doc NYC unveils final 2026 lineup: 'Musk,' 'You Can See Everything' among top Oscar hopefuls",
    "https://www.goldderby.com/film/2026/doc-nyc-2026-lineup-oscar-documentary-contenders/",
    "The DOC NYC lineup read as an Oscar guide.",
-   "Yahoo selections",
+   "Short films",
    "The Grandfather Puzzle",
    ""
   ],
@@ -401,7 +401,7 @@ const KIT = {
    "Mountainfilm 2026, #48: A Triumph & Awards",
    "https://tellurideinside.com/2026/06/mountainfilm-2026-48-a-triumph-awards.html",
    "Mountainfilm's awards: Best Documentary Short for The Grandfather Puzzle and a special jury mention for Panther Pat.",
-   "Yahoo selections",
+   "Short films",
    "The Grandfather Puzzle, Panther Pat",
    ""
   ],
@@ -411,8 +411,28 @@ const KIT = {
    "Confessions of a Jumbotron Addict",
    "https://www.shortoftheweek.com/2025/06/02/confessions-of-a-jumbotron-addict/",
    "The film featured on Short of the Week.",
-   "Yahoo selections",
+   "Short films",
    "Confessions of a Jumbotron Addict",
+   ""
+  ],
+  [
+   "2026-10",
+   "RogerEbert.com",
+   "CIFF 2026: A City in the Forest, Going for Home, While We Are Here",
+   "https://www.rogerebert.com/festivals/ciff-2026-a-city-in-the-forest-going-for-home-while-we-are-here",
+   "Chicago International Film Festival coverage, including A City in the Forest.",
+   "List projects",
+   "A City in the Forest",
+   ""
+  ],
+  [
+   "2026-04-24",
+   "KERA",
+   "For Dallas country singer Joshua Ray Walker, cancer was a wake-up call",
+   "https://www.kera.org/2026/04/24/for-dallas-country-singer-joshua-ray-walker-cancer-was-a-wake-up-call/",
+   "North Texas public radio talks with Joshua Ray Walker before the film premiered at the Dallas International Film Festival.",
+   "List projects",
+   "Thank You for Listening",
    ""
   ]
  ],
@@ -940,6 +960,15 @@ const KIT = {
        "href": "https://www.linkedin.com/in/sofia-pate/"
       }
      ]
+    },
+    {
+     "style": "P",
+     "runs": [
+      {
+       "t": "Erica Sashin",
+       "href": "https://www.linkedin.com/in/erica-sashin-47a57b11"
+      }
+     ]
     }
    ]
   },
@@ -1025,7 +1054,7 @@ const KIT = {
        "b": true
       },
       {
-       "t": " the 2026 hotlist · check it out"
+       "t": " the 2nd hotlist · check it out"
       }
      ]
     },
@@ -1077,7 +1106,7 @@ const KIT = {
      "style": "H1",
      "runs": [
       {
-       "t": "The 2026 Hotlist"
+       "t": "The 2nd Hotlist"
       }
      ]
     },
@@ -1089,7 +1118,7 @@ const KIT = {
        "b": true
       },
       {
-       "t": " the 2026 hotlist is here."
+       "t": " the 2nd hotlist is here."
       }
      ]
     },
@@ -1125,7 +1154,7 @@ const KIT = {
        "b": true
       },
       {
-       "t": " get notified · see the 2025 list"
+       "t": " get notified · see the 1st list"
       }
      ]
     },
@@ -1629,7 +1658,7 @@ const KIT = {
      "style": "H1",
      "runs": [
       {
-       "t": "The 2025 list"
+       "t": "The 1st Hotlist"
       }
      ]
     },
@@ -1641,7 +1670,7 @@ const KIT = {
        "b": true
       },
       {
-       "t": " the 2025 list"
+       "t": " the 1st hotlist"
       }
      ]
     },
@@ -2863,7 +2892,7 @@ const KIT = {
   },
   {
    "file": "submit2026",
-   "title": "Submit 2026",
+   "title": "Submit to the 2nd Hotlist",
    "path": "/submit2026/",
    "description": "",
    "doc": [
@@ -3357,7 +3386,7 @@ const KIT = {
   },
   {
    "file": "the-2026-hotlist",
-   "title": "2026 Hotlist",
+   "title": "2nd Hotlist",
    "path": "/the-2026-hotlist/",
    "description": "",
    "doc": [
@@ -3381,7 +3410,7 @@ const KIT = {
      "style": "H1",
      "runs": [
       {
-       "t": "The 2026 Hotlist is Almost Here."
+       "t": "The 2nd Hotlist is Almost Here."
       }
      ]
     },
@@ -3397,7 +3426,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "The 2026 Hotlist is a curated slate of standout nonfiction works in progress, spanning documentary features, shorts, series, podcasts, and reality."
+       "t": "The 2nd Hotlist is a curated slate of standout nonfiction works in progress, spanning documentary features, shorts, series, podcasts, and reality."
       }
      ]
     },
@@ -3501,7 +3530,7 @@ const KIT = {
      "style": "H1",
      "runs": [
       {
-       "t": "The 2026 Hotlist"
+       "t": "The 2nd Hotlist"
       }
      ]
     },
@@ -3557,7 +3586,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "Not for 2026. Submissions closed on September 25th, 2026. Join the mailing list to hear when the next open call begins."
+       "t": "Not for the 2nd Hotlist. Submissions closed on September 25th, 2026. Join the mailing list to hear when the next open call begins."
       }
      ]
     },
@@ -3661,7 +3690,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "No. The 2026 Hotlist is built for works in progress. Anything from a rough cut on down is welcome: treatment, early footage, assembly, wherever you are. This isn't about who has the most polished cut; it's about the strength of the story and the commitment and care of the team behind it."
+       "t": "No. The 2nd Hotlist is built for works in progress. Anything from a rough cut on down is welcome: treatment, early footage, assembly, wherever you are. This isn't about who has the most polished cut; it's about the strength of the story and the commitment and care of the team behind it."
       }
      ]
     },
@@ -3765,7 +3794,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "The 2026 Hotlist is one list of 23 projects, mixing formats within: documentary feature, documentary short, podcast, series, and reality. There's no fixed number of slots per format. We're building the strongest possible slate, wherever it comes from."
+       "t": "The 2nd Hotlist is one list of 23 projects, mixing formats within: documentary feature, documentary short, podcast, series, and reality. There's no fixed number of slots per format. We're building the strongest possible slate, wherever it comes from."
       }
      ]
     },
@@ -3925,7 +3954,7 @@ const KIT = {
      "style": "H3",
      "runs": [
       {
-       "t": "When will the 2026 Hotlist be released?"
+       "t": "When will the 2nd Hotlist be released?"
       }
      ]
     },
@@ -3952,7 +3981,7 @@ const KIT = {
        "t": "The Nonfiction Hotlist is distributed as a published list to our industry newsletter and made available to the wider media community. It will live in our instagram link in bio. If you haven’t seen the "
       },
       {
-       "t": "2025 Nonfiction Hotlist",
+       "t": "1st Nonfiction Hotlist",
        "href": "https://nonfictionhotlist.com/the-2025-hotlist/"
       },
       {
@@ -4012,7 +4041,7 @@ const KIT = {
      "style": "P",
      "runs": [
       {
-       "t": "Submissions for 2026 are closed. The list goes to our newsletter before anywhere else, along with news of the next open call."
+       "t": "Submissions for the 2nd Hotlist are closed. The list goes to our newsletter before anywhere else, along with news of the next open call."
       }
      ]
     },
