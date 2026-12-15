@@ -28,6 +28,8 @@ const SPEC = {
 };
 // Sections in the Doc that aren't read: the intro, and the storytellers note.
 const SKIP = ["homepage text", "hear from our storytellers"];
+// Section headings renamed in the Doc for the editions ("The 2nd Hotlist"), read as the sections they replaced.
+const ALIAS = { "the 2nd hotlist": "the 2026 hotlist", "the 1st hotlist": "the 2025 list", "the 1st list": "the 2025 list" };
 
 function read(md) {
   const issues = [];
@@ -40,7 +42,7 @@ function read(md) {
     if (!line) continue;
     let m;
     if ((m = line.match(/^#\s+(.+)/))) {
-      const name = norm(m[1]);
+      const name = ALIAS[norm(m[1])] || norm(m[1]);
       item = null;
       if (SKIP.includes(name)) { sec = null; continue; }
       if (!SPEC[name]) { issues.push(`"${plain(m[1])}" isn't a homepage section; the headings must stay as they are`); sec = null; continue; }

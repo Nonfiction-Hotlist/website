@@ -28,7 +28,7 @@ Headlines on the site are shown in lowercase. The menu and footer are shared wit
 
 **Second line:** Getting selected is just the start. Then come the screenings, the press and a community that helps get a project to its next stage.
 
-# The 2026 Hotlist
+# The 2nd Hotlist
 
 **Headline:** the 2nd hotlist is here.
 
@@ -130,7 +130,7 @@ The storyteller quotes aren't edited in this Doc. To change one, ask Matthew, an
 
 **Link:** upcoming events
 
-# The 2025 list
+# The 1st Hotlist
 
 **Headline:** the 1st hotlist
 

@@ -19,7 +19,7 @@
 
 /* 4 and 10: the editions, each with its outlined year */
 .edition { position: relative; overflow: hidden; }
-.edition--2026 .edition__year { left: -2vw; bottom: -6vw; }
+.edition--2026 .edition__year { left: -2vw; bottom: -1vw; text-align: left; }
 .edition--2025 .edition__year { right: -2vw; top: -4vw; }
 .edition__in { position: relative; display: flex; flex-direction: column; gap: 48px; padding-block: clamp(72px, 9vw, 128px) clamp(180px, 22vw, 305px); }
 .edition__in--2025 { padding-block: clamp(72px, 9vw, 128px); }

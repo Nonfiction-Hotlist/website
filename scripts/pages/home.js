@@ -68,7 +68,7 @@ function hero(site) {
   </video>
   <div class="hero__frame">
     ${badge(h["rotating badge"])}
-    ${badge(["the 2025 hotlist", "2025 List"], { href: "https://list.nonfictionhotlist.com/2025/", id: "ringpath-2025", fill: "#ffffff", cls: "nfh-badge--2025", spin: 90, reps: 2, ringPx: 21 })}
+    ${badge(["the 1st hotlist", "1st List"], { href: "https://list.nonfictionhotlist.com/2025/", id: "ringpath-2025", fill: "#ffffff", cls: "nfh-badge--2025", spin: 90, reps: 2, ringPx: 21 })}
     ${insta ? instaBadge(insta.href.replace(/\?.*$/, "")) : ""}
     <h1 class="nfh-h nfh-h--hero">${twoLines(h.headline)}</h1>
     <div class="hero__row">
@@ -94,12 +94,12 @@ function momentum() {
 
 function hotlist2026() {
   const e = T["the 2026 hotlist"];
-  // The words after "hotlist" take the accent color ("the 2026 hotlist <is almost here.>").
+  // The words after "hotlist" take the accent color ("the 2nd hotlist <is here.>").
   const k = e.headline.toLowerCase().indexOf("hotlist ");
   const head = k < 0 ? esc(e.headline)
     : `${esc(e.headline.slice(0, k + 7))} <span class="edition__accent">${esc(e.headline.slice(k + 8))}</span>`;
   return `<section id="hotlist" class="edition edition--2026 nfh-ground-black nfh-dark">
-  <div class="nfh-year edition__year" aria-hidden="true">2026</div>
+  <div class="nfh-year nfh-year--mark edition__year" aria-hidden="true"><span>2nd</span><span>NFH</span></div>
   <div class="nfh-wrap edition__in">
     <div class="edition__title">
       <h2 class="nfh-h nfh-h--xl">${head}</h2>
@@ -245,7 +245,7 @@ function list2025() {
   // Photos by position; the Doc names the four titles in the same order.
   const shots = [["poster-city-forest", "Poster for"], ["poster-earth-michael", "Still from"], ["poster-manhood", "Still from"], ["poster-heaven", "Poster for"]];
   return `<section id="list2025" class="edition edition--2025 nfh-ground-black nfh-dark">
-  <div class="nfh-year nfh-year--2025 edition__year" aria-hidden="true">2025</div>
+  <div class="nfh-year nfh-year--2025 nfh-year--mark edition__year" aria-hidden="true"><span>1st</span><span>NFH</span></div>
   <div class="nfh-wrap edition__in edition__in--2025">
     <div class="nfh-head">
       <div class="nfh-head__title">

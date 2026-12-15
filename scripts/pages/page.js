@@ -26,8 +26,8 @@ const { analyticsHTML } = require("../lib/analytics");
 const { pressId } = require("../lib/press");
 
 const PAGES = {
-  "/the-2026-hotlist/": { year: "2026" },
-  "/submit2026/": { year: "2026", title: "submit to the 2026 hotlist" },
+  "/the-2026-hotlist/": { year: "2nd" },   // year: the edition mark, "2nd" over "NFH"
+  "/submit2026/": { year: "2nd", title: "submit to the 2nd hotlist" },
   "/contributors/": {},
   "/news/": { photo: "banner-news", short: true },
   "/yahoo/": { theme: "yahoo", films: true },
@@ -118,7 +118,7 @@ function hero(p, meta, cfg, used) {
   // A banner photo set for the page (News, legal pages) under the green overlay. News gets a short one.
   if (cfg.photo) return photoBanner(cfg.photo, body, cfg.short ? " pg-hero--short" : "");
   return `<section class="pg-hero nfh-ground-black nfh-dark${cfg.year ? " edition" : ""}">
-  ${cfg.year ? `<div class="nfh-year pg-hero__year" aria-hidden="true">${esc(cfg.year)}</div>` : ""}
+  ${cfg.year ? `<div class="nfh-year nfh-year--mark pg-hero__year" aria-hidden="true"><span>${esc(cfg.year)}</span><span>NFH</span></div>` : ""}
   <div class="nfh-wrap pg-hero__in">${body}</div>
 </section>`;
 }

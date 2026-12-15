@@ -6,6 +6,8 @@ const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { read } = require("./kit/site-files");
+// Each Hotlist is named by its edition ("2nd list"), as on the list site (years.json "ordinal" there).
+const ORD = y => ({ 2025: "1st", 2026: "2nd", 2027: "3rd" })[y] || y;
 
 const ROOT = path.resolve(__dirname, "..");
 const C = path.join(ROOT, "content");
@@ -76,8 +78,8 @@ const visitors = !st ? "" : st.error
   : fold("visitors", "Visitors", "the website and both lists, from GoatCounter", `<div class="vis">
     <div class="vnums">
       <div class="vnum"><div class="k">Website</div><div class="v">${n(st.all.site)}</div><div class="s"><b>${n(st.month.site)}</b> in the last 30 days</div></div>
-      ${listYears.map(y => `<div class="vnum"><div class="k">${y} list</div><div class="v">${n(st.all.years[y])}</div><div class="s"><b>${n(st.month.years[y])}</b> in the last 30 days</div></div>`).join("")}
-      <div class="vnum pdf"><div class="k">PDF downloads</div><div class="pdfs">${pdfYears.map(y => `<div><div class="v">${n(st.all.pdf[y])}</div><div class="s">${y} list · <b>${n(st.month.pdf[y])}</b> in 30 days</div></div>`).join("") || `<div class="s">None yet.</div>`}</div></div>
+      ${listYears.map(y => `<div class="vnum"><div class="k">${ORD(y)} list</div><div class="v">${n(st.all.years[y])}</div><div class="s"><b>${n(st.month.years[y])}</b> in the last 30 days</div></div>`).join("")}
+      <div class="vnum pdf"><div class="k">PDF downloads</div><div class="pdfs">${pdfYears.map(y => `<div><div class="v">${n(st.all.pdf[y])}</div><div class="s">${ORD(y)} list · <b>${n(st.month.pdf[y])}</b> in 30 days</div></div>`).join("") || `<div class="s">None yet.</div>`}</div></div>
     </div>
     <details class="subfold" id="visitors-detail"><summary>Top pages and where visitors came from <span class="chev" aria-hidden="true"></span></summary>
     <div class="vcols">
