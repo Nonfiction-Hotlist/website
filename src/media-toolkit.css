@@ -84,8 +84,9 @@
 #video .mk-get a { color: var(--white); }
 
 .mk-bumper, .mk-bumper video { background: var(--pine-deep); }
-.mk-founder { margin-bottom: clamp(48px, 6vw, 80px); max-width: 1000px; }
-.mk-founder blockquote { font: 700 clamp(34px, 4.4vw, 64px)/1 var(--font-display); letter-spacing: -0.025em; text-transform: lowercase; }
+.mk-founders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 5vw, 72px); margin-bottom: clamp(48px, 6vw, 80px); }
+@media (max-width: 1000px) { .mk-founders { grid-template-columns: minmax(0, 1fr); } }
+.mk-founder blockquote { font: 700 clamp(28px, 2.9vw, 42px)/1.05 var(--font-display); letter-spacing: -0.025em; text-transform: lowercase; }
 .mk-founder figcaption { margin-top: 18px; color: var(--sage); font-size: 18px; }
 .mk-quotes__h { margin-bottom: 24px; color: var(--sage); }
 
@@ -117,6 +118,7 @@
 .mk-press a, .mk-press div { display: grid; grid-template-columns: 190px minmax(0, 1fr) 130px; gap: 6px 28px; padding: 20px 0; border-top: 1px solid var(--rule); color: var(--black); text-decoration: none; align-items: baseline; }
 .mk-press b { font: 700 21px/1.15 var(--font-display); color: var(--forest); }
 .mk-press span { font-size: 18px; line-height: 27px; }
+.mk-press small { font-size: 14px; color: var(--forest); }
 .mk-press time { font-size: 15px; text-align: right; }
 .mk-press a:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .mk-contact .nfh-wrap { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
