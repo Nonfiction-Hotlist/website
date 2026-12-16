@@ -457,7 +457,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="icon" href="/brand/v1/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/brand/v1/apple-touch-icon.png">
 <link rel="stylesheet" href="/page.css">
-<script src="/brand/v1/nfh.js" defer></script>
+${cfg.css ? `<link rel="stylesheet" href="${esc(cfg.css)}">\n` : ""}<script src="/brand/v1/nfh.js" defer></script>
 ${analyticsHTML}
 </head>
 <body class="nfh-shadows${cfg.theme ? ` nfh-theme-${cfg.theme}` : ""}">
@@ -485,4 +485,11 @@ function notFoundPage(site) {
   <div class="nfh-btns"><a class="nfh-btn nfh-btn--white" href="/">go to the home page${ARROW}</a></div>`), {}, { noindex: true });
 }
 
-module.exports = { designedPage, articlePage, notFoundPage, PAGES };
+// Pages built in code rather than from a Doc: the media toolkit (scripts/pages/media-toolkit.js).
+function toolkitPage(site, press) {
+  const { toolkitBody } = require("./media-toolkit");
+  const meta = { path: "/media-toolkit/", title: "Media toolkit", description: "Logos, photos, video, facts and approved text for anyone writing or talking about the Nonfiction Hotlist." };
+  return shell(site, meta, toolkitBody(site, press), { css: "/media-toolkit.css" });
+}
+
+module.exports = { designedPage, articlePage, notFoundPage, toolkitPage, PAGES };

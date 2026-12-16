@@ -19,7 +19,7 @@ const { headerHTML } = require("./lib/header");
 const { FORMS } = require("./lib/address");
 const { buildBrand } = require("./brand/build-brand");
 const { homePage } = require("./pages/home");
-const { designedPage, articlePage, notFoundPage } = require("./pages/page");
+const { designedPage, articlePage, notFoundPage, toolkitPage } = require("./pages/page");
 
 const ROOT = path.resolve(__dirname, "..");
 const C = path.join(ROOT, "content");
@@ -135,6 +135,8 @@ const ctx = { news, forms, press };
 // The homepage uses the studio design: section shadows, parallax and the travelling period (nfh.js).
 for (const p of pages) write(p.meta.path, p.meta.path === "/" ? homePage(site, { studio: true }) : designedPage(site, p.meta, p.body, ctx));
 for (const n of news) write(n.meta.path, articlePage(site, n));
+// The media toolkit is built in code (scripts/pages/media-toolkit.js), not from a Doc.
+write("/media-toolkit/", toolkitPage(site, press));
 
 // Old Squarespace addresses forward to their new pages.
 const redirects = JSON.parse(read("redirects.json"));
@@ -150,7 +152,7 @@ for (const d of ["media", "files", "video", "img", "press-img"]) if (fs.existsSy
 buildBrand(OUT);
 // Browsers ask for /favicon.ico on their own; the 32px PNG answers.
 fs.copyFileSync(path.join(ROOT, "brand", "favicon-32.png"), path.join(OUT, "favicon.ico"));
-for (const f of ["home.css", "page.css"]) fs.copyFileSync(path.join(ROOT, "src", f), path.join(OUT, f));
+for (const f of ["home.css", "page.css", "media-toolkit.css"]) fs.copyFileSync(path.join(ROOT, "src", f), path.join(OUT, f));
 // The redesign's top bar and footer for the list sites (list.nonfictionhotlist.com), which copy them and the
 // brand kit in when they build (the list repo's scripts/fetch-brand.js). Links point at the website; the
 // logo comes from the list site's own copy of the kit at /brand/v1/.
@@ -165,7 +167,7 @@ fs.writeFileSync(path.join(OUT, "brand", "v1", "files.json"), JSON.stringify(kit
 fs.mkdirSync(path.join(OUT, "shared"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "shared", "header.html"), HEADER);
 fs.writeFileSync(path.join(OUT, "404.html"), notFoundPage(site));
-const urls = [...pages, ...news].map(p => p.meta.path);
+const urls = [...pages, ...news].map(p => p.meta.path).concat("/media-toolkit/");
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${site.origin}${encodeURI(u)}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nDisallow: /dashboard/\nSitemap: ${site.origin}/sitemap.xml\n`);
 console.log(`site built: ${pages.length} pages, ${news.length} news posts, ${Object.keys(redirects).length} redirects`);
