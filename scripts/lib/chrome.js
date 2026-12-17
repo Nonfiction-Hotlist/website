@@ -48,7 +48,7 @@ function footerHTML(site, { brand = "/brand/v1", origin = PUBLIC } = {}) {
   const social = links.filter(l => /instagram|linkedin|facebook|youtube|vimeo|tiktok|bluesky|threads/i.test(l.label + l.href));
   const terms = find(/terms/i), privacy = find(/privacy/i);
   const email = site.email;
-  const main = [["the hotlist", "/the-2026-hotlist/"], ["yahoo x nfh", "/yahoo/"], ["about", "/#about"], ["news", "/news/"], ["subscribe", "/#subscribe"]];
+  const main = [["the hotlist", "https://list.nonfictionhotlist.com/2nd/"], ["yahoo x nfh", "/yahoo/"], ["about", "/#about"], ["news", "/news/"], ["subscribe", "/#subscribe"]];
   return `<footer id="contact" class="nfh-footer nfh-dark">
   <div class="nfh-footer__in">
     <div class="nfh-footer__top">

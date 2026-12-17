@@ -26,7 +26,6 @@ const { analyticsHTML } = require("../lib/analytics");
 const { pressId } = require("../lib/press");
 
 const PAGES = {
-  "/the-2026-hotlist/": { year: "2nd" },   // year: the edition mark, "2nd" over "NFH"
   "/submit2026/": { year: "2nd", title: "submit to the 2nd hotlist" },
   "/contributors/": {},
   "/news/": { photo: "banner-news", short: true },

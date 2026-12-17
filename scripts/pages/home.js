@@ -12,6 +12,7 @@ const { read } = require("./home-copy");
 
 const C = path.join(__dirname, "../../content");
 const LIST_2025 = "https://list.nonfictionhotlist.com/1st/";
+const LIST_2026 = "https://list.nonfictionhotlist.com/2nd/";
 
 // The words come from the "Home Page" Doc (content/pages/index.md); see home-copy.js.
 // The sync only saves versions that pass its checks, so problems here mean a hand edit to index.md.
@@ -67,7 +68,7 @@ function hero(site) {
     <source src="/video/nonfiction-hotlist-1080.mp4" type="video/mp4">
   </video>
   <div class="hero__frame">
-    ${badge(h["rotating badge"])}
+    ${badge(h["rotating badge"], { href: LIST_2026 })}
     ${badge(["the 1st hotlist", "1st List"], { href: "https://list.nonfictionhotlist.com/1st/", id: "ringpath-2025", fill: "#ffffff", cls: "nfh-badge--2025", spin: 90, reps: 2, ringPx: 21 })}
     ${insta ? instaBadge(insta.href.replace(/\?.*$/, "")) : ""}
     <h1 class="nfh-h nfh-h--hero">${twoLines(h.headline)}</h1>
@@ -107,7 +108,7 @@ function hotlist2026() {
     <div class="edition__row">
       <p class="nfh-lead edition__lead">${esc(e["first line"])}</p>
       <p class="nfh-copy edition__note">${esc(e["second line"])}</p>
-      <div class="nfh-btns">${btn("nfh-btn--white", "#subscribe", e.buttons[0])}${btn("nfh-btn--ghost", "#list2025", e.buttons[1])}</div>
+      <div class="nfh-btns">${btn("nfh-btn--white", LIST_2026, e.buttons[0])}${btn("nfh-btn--ghost", "#list2025", e.buttons[1])}</div>
     </div>
   </div>
 </section>`;
@@ -138,7 +139,7 @@ function whatWeDo() {
   const w = T["what we do"];
   // Links and photos by position: the Doc's five parts fill these five boxes in order.
   const boxes = [
-    ["/the-2026-hotlist/", "wwd-curate", "Filmmakers on stage at Nonfiction Hotlist Live"],
+    [LIST_2026, "wwd-curate", "Filmmakers on stage at Nonfiction Hotlist Live"],
     ["/contributors/", "talent-pair", "Two filmmakers on stage at Nonfiction Hotlist Live"],
     ["#partner", "wwd-partners", "Filmmakers on stage at the Yahoo x Nonfiction Hotlist screening"],
     ["/yahoo/", "wwd-content", "Screens listing the Yahoo x Nonfiction Hotlist short films"],
