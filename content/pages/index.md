@@ -36,7 +36,7 @@ Headlines on the site are shown in lowercase. The menu and footer are shared wit
 
 **Second line:** Every project on it gets a showcase page, a feature in our newsletter and introductions to the people who can help it most.
 
-**Buttons:** get notified · see the 1st list
+**Buttons:** see the 2nd hotlist · see the 1st list
 
 # About
 
