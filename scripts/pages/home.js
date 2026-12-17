@@ -2,6 +2,7 @@
 // by section. Shared pieces (bar, menu, footer, buttons, cards, grounds) come from the brand kit; the
 // arrangement of this page is in src/home.css. The words come from the "Home Page" Doc (home-copy.js).
 const fs = require("fs");
+const { v } = require("../lib/asset-version");
 const path = require("path");
 const { barHTML, footerHTML, ARROW, esc } = require("../lib/chrome");
 const { img, srcset } = require("../lib/img");
@@ -308,15 +309,15 @@ function homePage(site, { noindex = false, canonical, studio = false } = {}) {
 ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${esc(canonical || site.origin + "/")}">
 <link rel="preload" href="/brand/v1/fonts/LeagueSpartan-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/brand/v1/fonts/RobotoSerif-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/brand/v1/nfh.css">
+<link rel="stylesheet" href="${v("/brand/v1/nfh.css")}">
 <link rel="icon" href="/brand/v1/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/v1/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/brand/v1/apple-touch-icon.png">
-<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="${v("/home.css")}">
 <meta property="og:title" content="nonfiction hotlist.">
 <meta property="og:description" content="${description}">
 <meta property="og:image" content="${esc(site.origin)}/img/hero-still-1512.jpg">
-<script src="/brand/v1/nfh.js" defer></script>
+<script src="${v("/brand/v1/nfh.js")}" defer></script>
 ${analyticsHTML}
 </head>
 <body${studio ? ' class="nfh-studio"' : ""}>

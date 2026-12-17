@@ -17,6 +17,7 @@
 // Per-page settings (label over the headline, edition year, Yahoo theme, legal reading layout) are in
 // PAGES below. Yahoo x NFH pages use the purple from the Yahoo artwork on the current site.
 const fs = require("fs");
+const { v } = require("../lib/asset-version");
 const path = require("path");
 const { marked } = require("marked");
 const blocks = require("../lib/blocks");
@@ -451,12 +452,12 @@ function shell(site, meta, main, cfg, { noindex = false } = {}) {
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(site.origin + meta.path)}">`}
 <link rel="preload" href="/brand/v1/fonts/LeagueSpartan-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/brand/v1/fonts/RobotoSerif-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/brand/v1/nfh.css">
+<link rel="stylesheet" href="${v("/brand/v1/nfh.css")}">
 <link rel="icon" href="/brand/v1/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/v1/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/brand/v1/apple-touch-icon.png">
-<link rel="stylesheet" href="/page.css">
-${cfg.css ? `<link rel="stylesheet" href="${esc(cfg.css)}">\n` : ""}<script src="/brand/v1/nfh.js" defer></script>
+<link rel="stylesheet" href="${v("/page.css")}">
+${cfg.css ? `<link rel="stylesheet" href="${esc(v(cfg.css))}">\n` : ""}<script src="${v("/brand/v1/nfh.js")}" defer></script>
 ${analyticsHTML}
 </head>
 <body class="nfh-shadows${cfg.theme ? ` nfh-theme-${cfg.theme}` : ""}">

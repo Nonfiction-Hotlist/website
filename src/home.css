@@ -42,6 +42,7 @@
 .edition__lead { flex: 1 1 340px; line-height: 31px; }
 .edition__note { flex: 1 1 340px; color: var(--muted-on-black); }
 .edition__row .nfh-btns { flex: none; }
+.edition--2026 .edition__row { border-top: 0; }   /* no rule under "the 2nd hotlist is here." */
 .edition__aside { flex: 0 1 460px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 .edition__aside-text { font-size: 18px; line-height: 28px; color: #e6e6e6; }
 
