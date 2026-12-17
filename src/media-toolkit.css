@@ -71,11 +71,9 @@
 .mk-types p:first-child { font-size: clamp(44px, 6vw, 88px); line-height: 1; margin-bottom: 16px; letter-spacing: -0.03em; }
 
 /* photos and video */
-.mk-photos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 20px; }
-.mk-photos figure { grid-column: span 2; }
-.mk-photos figure.is-big { grid-column: span 3; }
+.mk-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
 .mk-photos .nfh-frame { aspect-ratio: 3 / 2; }
-.mk-photos figcaption { padding-top: 10px; font-size: 15px; line-height: 23px; }
+.mk-photos figcaption { padding-top: 8px; font-size: 13px; line-height: 19px; }
 .mk-video { display: grid; grid-template-columns: minmax(0, 3.16fr) minmax(0, 1fr); gap: 28px 20px; align-items: start; }
 .nfh-dark .mk-soon { color: var(--sage); }
 
@@ -85,6 +83,14 @@
 
 .mk-bumper, .mk-bumper video { background: var(--pine-deep); }
 .mk-founders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 5vw, 72px); margin-bottom: clamp(48px, 6vw, 80px); }
+.mk-posts > p { margin: 8px 0 24px; max-width: 34em; }
+.mk-posts__locks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.mk-posts__locks .mk-logo__art { height: auto; aspect-ratio: 1; }
+.mk-posts__locks .mk-logo__art img { width: 72%; height: 72%; object-fit: contain; }
+.mk-posts__img { border-radius: var(--radius-md); overflow: hidden; background: var(--gradient-green); }
+.mk-posts__img img { width: 100%; height: auto; display: block; }
+.mk-slides__h { margin-top: 48px; }
+.mk-slides { display: grid; grid-template-columns: 1.25fr 1fr .62fr; gap: 16px; align-items: end; margin-top: 24px; }
 @media (max-width: 1000px) { .mk-founders { grid-template-columns: minmax(0, 1fr); } }
 .mk-founder blockquote { font: 700 clamp(28px, 2.9vw, 42px)/1.05 var(--font-display); letter-spacing: -0.025em; text-transform: lowercase; }
 .mk-founder figcaption { margin-top: 18px; color: var(--sage); font-size: 18px; }
@@ -138,7 +144,8 @@
   .mk-hero__photo { order: -1; aspect-ratio: 16 / 10; }
   .mk-hero__text { padding: 36px var(--gutter) 40px; }
   .mk-four, .mk-types, .mk-rules { grid-template-columns: minmax(0, 1fr); }
-  .mk-logo, .mk-logo--sm, .mk-photos figure, .mk-photos figure.is-big { grid-column: span 6; }
+  .mk-logo, .mk-logo--sm { grid-column: span 6; }
+  .mk-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mk-press a, .mk-press div { grid-template-columns: minmax(0, 1fr) auto; }
   .mk-press span { grid-column: 1 / -1; grid-row: 2; }
   .mk-time { grid-template-columns: minmax(0, 1fr); gap: 0; }
