@@ -45,15 +45,14 @@ function badge([ring, center], { href = "#hotlist", id = "ringpath", fill = "#fc
     </a>`;
 }
 
-// A dark-to-bright purple disc with the Instagram logo cut out of it, so the page shows through. It tilts like the badges.
+// A white disc with the Instagram logo cut out of it, so the page shows through. It tilts like the badges.
 function instaBadge(href) {
   return `<a href="${esc(href)}" target="_blank" rel="noopener" class="nfh-badge nfh-badge--insta" aria-label="Nonfiction Hotlist on Instagram">
       <svg class="nfh-badge__disc" viewBox="0 0 200 200" aria-hidden="true">
         <defs><mask id="insta-cut"><rect width="200" height="200" fill="#ffffff"/>
           <g fill="none" stroke="#000000" stroke-width="15"><rect x="52" y="52" width="96" height="96" rx="28"/><circle cx="100" cy="100" r="23"/></g>
-          <circle cx="127" cy="73" r="9" fill="#000000"/></mask>
-          <linearGradient id="insta-purple" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5a1bb5"/><stop offset="1" stop-color="#c98cff"/></linearGradient></defs>
-        <circle cx="100" cy="100" r="100" fill="url(#insta-purple)" mask="url(#insta-cut)"/>
+          <circle cx="127" cy="73" r="9" fill="#000000"/></mask></defs>
+        <circle cx="100" cy="100" r="100" fill="#ffffff" mask="url(#insta-cut)"/>
       </svg>
     </a>`;
 }
@@ -100,6 +99,10 @@ function hotlist2026() {
   const head = k < 0 ? esc(e.headline)
     : `${esc(e.headline.slice(0, k + 7))} <span class="edition__accent">${esc(e.headline.slice(k + 8))}</span>`;
   return `<section id="hotlist" class="edition edition--2026 nfh-ground-black nfh-dark">
+  <div class="edition__bg" aria-hidden="true">${img("hotlist2-grid", { sizes: "(max-width: 1000px) 1040px, 104vw" })}</div>
+  <svg class="edition__defs" width="0" height="0" aria-hidden="true"><filter id="mark-outline" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="grown"/><feComposite in="grown" in2="SourceAlpha" operator="out" result="ring"/>
+    <feFlood flood-color="#588257"/><feComposite in2="ring" operator="in"/></filter></svg>
   <div class="nfh-year nfh-year--mark edition__year" aria-hidden="true"><span>2nd</span><span>NFH</span></div>
   <div class="nfh-wrap edition__in">
     <div class="edition__title">
@@ -108,7 +111,7 @@ function hotlist2026() {
     <div class="edition__row">
       <p class="nfh-lead edition__lead">${esc(e["first line"])}</p>
       <p class="nfh-copy edition__note">${esc(e["second line"])}</p>
-      <div class="nfh-btns">${btn("nfh-btn--white", LIST_2026, e.buttons[0])}${btn("nfh-btn--ghost", "#list2025", e.buttons[1])}</div>
+      <div class="nfh-btns">${btn("nfh-btn--white edition__see", LIST_2026, e.buttons[0])}${btn("nfh-btn--ghost", "#list2025", e.buttons[1])}</div>
     </div>
   </div>
 </section>`;

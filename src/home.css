@@ -21,6 +21,19 @@
 .edition { position: relative; overflow: hidden; }
 .edition--2026 .edition__year { left: -2vw; bottom: -1vw; text-align: left; }
 .edition--2025 .edition__year { right: -2vw; top: -4vw; }
+/* The 2nd Hotlist: the project grid behind the section, wider than the screen and cropped at the sides, sitting
+   at the bottom, blurred and dark. Hovering "see the 2nd hotlist" brings it mostly into focus. */
+.edition__bg { position: absolute; left: 50%; bottom: 0; width: max(104%, 1040px); transform: translateX(-50%); pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%); mask-image: linear-gradient(to bottom, transparent 0%, #000 45%); }
+.edition__bg img { display: block; width: 100%; height: auto; filter: blur(14px) brightness(.32) saturate(.8); transform: scale(1.03);
+  transition: filter .7s ease; }
+.edition--2026:has(.edition__see:hover, .edition__see:focus-visible) .edition__bg img { filter: blur(2.5px) brightness(.62) saturate(1); }
+/* The 2ND NFH mark is see-through here, so the grid shows inside the letters. The outline is drawn by a filter
+   (#mark-outline: the letters' shape grown by 2px, minus the letters) so it traces only the outside edge, with no
+   lines where League Spartan's letter shapes overlap. */
+.edition__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.edition--2026 .edition__year { color: #ffffff; -webkit-text-stroke: 0; filter: url(#mark-outline); }
+@media (prefers-reduced-motion: reduce) { .edition__bg img { transition: none; } }
 .edition__in { position: relative; display: flex; flex-direction: column; gap: 48px; padding-block: clamp(72px, 9vw, 128px) clamp(180px, 22vw, 305px); }
 .edition__in--2025 { padding-block: clamp(72px, 9vw, 128px); }
 .edition__title { display: flex; flex-direction: column; gap: 20px; max-width: 1100px; }
