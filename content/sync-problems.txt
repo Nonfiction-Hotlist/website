@@ -1,1 +1,0 @@
-Page "Home Page": "About" section: "First paragraph" is 401 characters; keep it to 260; kept the previous text
