@@ -17,7 +17,7 @@ const SPEC = {
   "hero": { fields: { "headline": 30, "line": 160, "buttons": [2, 24], "rotating badge": [2, 18] } },
   "we make momentum": { fields: { "headline": 40, "first line": 160, "second line": 240 } },
   "the 2026 hotlist": { fields: { "headline": 50, "first line": 160, "second line": 240, "buttons": [2, 24] } },
-  "about": { fields: { "headline": 24, "first paragraph": 260, "second paragraph": 240, "link": 40 } },
+  "about": { fields: { "headline": 24, "first paragraph": 420, "second paragraph": 240, "link": 40 } },
   "what we do": { fields: { "headline": 24, "line": 80, "formats": [[1, 8], 16] },
     items: { count: 5, title: 28, fields: { "text": 140, "button": 28 } } },
   "our values": { fields: { "headline": 40 }, values: 3 },

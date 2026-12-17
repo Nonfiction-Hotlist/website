@@ -42,9 +42,9 @@ Headlines on the site are shown in lowercase. The menu and footer are shared wit
 
 **Headline:** about
 
-**First paragraph:** The Hotlist is run by people who make nonfiction: producers, directors and programmers whose work has run on Netflix, PBS, Hulu and ESPN Films.
+**First paragraph:** Nonfiction Hotlist is a platform dedicated to strengthening the nonfiction ecosystem through curation, community and strategic partnerships. The company champions exceptional storytelling at every stage, connects creators with industry opportunities, and works with media companies, platforms and brands to discover talent, curate content and develop new pathways for distribution and audience growth.
 
-**Second paragraph:** We back storytellers at every career stage, and we work alongside longstanding industry organizations pushing for change.
+**Second paragraph:** Its flagship Hotlist showcases outstanding nonfiction works in progress, fostering direct connections between creators and the people who can help bring their stories to the world.
 
 **Link:** meet our contributors
 
