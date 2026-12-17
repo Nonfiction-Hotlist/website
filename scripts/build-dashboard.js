@@ -7,7 +7,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const { read } = require("./kit/site-files");
 // Each Hotlist is named by its edition ("2nd list"), as on the list site (years.json "ordinal" there).
-const ORD = y => ({ 2025: "1st", 2026: "2nd", 2027: "3rd" })[y] || y;
+const ORDS = { 2025: "1st", 2026: "2nd", 2027: "3rd" }, ORD = y => ORDS[y] || y;
 
 const ROOT = path.resolve(__dirname, "..");
 const C = path.join(ROOT, "content");
@@ -71,14 +71,17 @@ const bars = (rows, label) => {
   return `<ol class="bars">${rows.map(r => `<li><span class="bl">${label(r)}</span><span class="bn">${n(r.count)}</span><span class="bt"><i style="width:${Math.max(2, Math.round(100 * r.count / max))}%"></i></span></li>`).join("")}</ol>`;
 };
 
-const listYears = st && !st.error ? [...new Set([...Object.keys(st.all.years), ...Object.keys(st.all.pdf)])].sort() : [];
+// Every list up to this year gets a tile, even before it has visits (a draft list counts nothing until it goes live).
+const known = Object.keys(ORDS).filter(y => +y <= new Date().getUTCFullYear());
+const listYears = st && !st.error ? [...new Set([...known, ...Object.keys(st.all.years), ...Object.keys(st.all.pdf)])].sort() : [];
+const notYet = y => !st.all.years[y] && !st.all.pdf[y];
 const pdfYears = listYears;
 const visitors = !st ? "" : st.error
   ? fold("visitors", "Visitors", "", `<p class="issue">GoatCounter couldn't be read this time (${esc(st.error)}). The numbers come back on the next build.</p>`)
   : fold("visitors", "Visitors", "the website and both lists, from GoatCounter", `<div class="vis">
     <div class="vnums">
       <div class="vnum"><div class="k">Website</div><div class="v">${n(st.all.site)}</div><div class="s"><b>${n(st.month.site)}</b> in the last 30 days</div></div>
-      ${listYears.map(y => `<div class="vnum"><div class="k">${ORD(y)} list</div><div class="v">${n(st.all.years[y])}</div><div class="s"><b>${n(st.month.years[y])}</b> in the last 30 days</div></div>`).join("")}
+      ${listYears.map(y => `<div class="vnum"><div class="k">${ORD(y)} list</div><div class="v">${n(st.all.years[y])}</div><div class="s">${notYet(y) ? "Counting starts when it goes live" : `<b>${n(st.month.years[y])}</b> in the last 30 days`}</div></div>`).join("")}
       <div class="vnum pdf"><div class="k">PDF downloads</div><div class="pdfs">${pdfYears.map(y => `<div><div class="v">${n(st.all.pdf[y])}</div><div class="s">${ORD(y)} list · <b>${n(st.month.pdf[y])}</b> in 30 days</div></div>`).join("") || `<div class="s">None yet.</div>`}</div></div>
     </div>
     <details class="subfold" id="visitors-detail"><summary>Top pages and where visitors came from <span class="chev" aria-hidden="true"></span></summary>
