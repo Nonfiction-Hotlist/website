@@ -32,7 +32,7 @@ Headlines on the site are shown in lowercase. The menu and footer are shared wit
 
 **Headline:** the 2nd hotlist is here.
 
-**First line:** Our second list of works in progress, chosen from this year's open call.
+**First line:** Our second list of works in progress, chosen from this year's open call. Over 800 works in progress. Dozens of reviewers. Thousands of reviews.
 
 **Second line:** Every project on it gets a showcase page, a feature in our newsletter and introductions to the people who can help it most.
 
